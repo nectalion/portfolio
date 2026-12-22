@@ -115,5 +115,10 @@ Les couleurs des deux modes sont au début de `css/style.css` (section 02). Pour
 Envoyer tout le contenu du dossier, sauf `.claude`, sur la branche `master` du dépôt
 `nectalion/portfolio`. Le site se met à jour en une minute environ.
 
+Après une modification de `css/style.css` ou d'un fichier de `js/`, augmenter le numéro à la
+fin de leurs liens, le même partout, dans les 8 pages (`style.css?v=2` → `style.css?v=3`).
+Sinon, un visiteur venu dans les 10 minutes précédentes peut voir les nouvelles pages avec
+l'ancien style. Inutile pour un texte ou une photo.
+
 Si le dépôt change de nom, remplacer `/portfolio/` par le nouveau nom dans `404.html`
 et dans les balises `og:` de chaque page.
