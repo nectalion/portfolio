@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page introuvable — MAURY Martin</title>
+  <meta name="robots" content="noindex" />
+
+  <!-- GitHub Pages affiche cette page pour toute adresse qui n'existe pas.
+       Elle peut donc apparaître à n'importe quel niveau du site : tous les liens
+       commencent par /portfolio/ (le nom du dépôt). -->
+
+  <!-- Anciennes adresses, d'avant la réorganisation du site : on envoie vers la nouvelle page -->
+  <script>
+    (function () {
+      var nouvelles = {
+        'projects': 'projets.html',
+        'projet1': 'projets/carte-lumiere-rafale.html',
+        'projet2': 'projets/thermometre-bain-bebe.html',
+        'projet3': 'projets/kart-helice.html',
+        'projet4': 'projets/robot-mini-sumo.html',
+        'cv-martin-maury.pdf': 'documents/cv-martin-maury.pdf'
+      };
+      var ancienne = location.pathname.replace(/^\/portfolio\//, '').replace(/\.html$/, '');
+      if (nouvelles.hasOwnProperty(ancienne)) location.replace('/portfolio/' + nouvelles[ancienne]);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" />
+  <link rel="stylesheet" href="/portfolio/css/style.css" />
+  <link rel="icon" href="/portfolio/images/site/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#212738" />
+  <script src="/portfolio/js/menu.js" defer></script>
+</head>
+<body class="corps-page">
+
+  <nav class="navbar" aria-label="Navigation principale">
+    <input type="checkbox" id="nav-toggle" class="nav-checkbox" aria-label="Menu" aria-controls="menu-principal" />
+    <div class="nav-conteneur">
+
+      <a href="/portfolio/index.html" class="nav-logo">Martin <span>Maury</span></a>
+
+      <label for="nav-toggle" class="nav-hamburger" aria-hidden="true">
+        <span class="nav-hamburger__trait"></span>
+        <span class="nav-hamburger__trait"></span>
+        <span class="nav-hamburger__trait"></span>
+      </label>
+
+      <ul class="nav-menu" id="menu-principal">
+        <li><a href="/portfolio/index.html" class="nav-lien">Accueil</a></li>
+        <li><a href="/portfolio/projets.html" class="nav-lien">Projets</a></li>
+        <li><a href="/portfolio/competences.html" class="nav-lien">Compétences</a></li>
+        <li><a href="/portfolio/index.html#contact" class="nav-lien">Contact</a></li>
+        <li><a href="/portfolio/documents/cv-martin-maury.pdf" class="nav-cv" download>CV ↓</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="contenu-principal">
+    <section class="page-404">
+      <div class="conteneur">
+        <p class="page-404__code" aria-hidden="true">404</p>
+        <h1 class="titre-section">Cette page n'existe pas</h1>
+        <p class="page-404__texte">Elle a peut-être changé d'adresse. Le plus simple est de repartir de l'accueil ou de la liste des projets.</p>
+        <div class="page-404__boutons">
+          <a href="/portfolio/index.html" class="btn btn--accent">Aller à l'accueil →</a>
+          <a href="/portfolio/projets.html" class="btn btn--outline">Voir mes projets</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="conteneur footer__ligne">
+      <div class="footer__identite">
+        <span class="footer__logo">Martin <span>Maury</span></span>
+        <span class="footer__tagline">BUT GEII · parcours ESE · IUT de Bordeaux</span>
+      </div>
+      <nav class="footer__nav" aria-label="Navigation pied de page">
+          <a href="/portfolio/index.html" class="footer__lien">Accueil</a>
+          <a href="/portfolio/projets.html" class="footer__lien">Projets</a>
+          <a href="/portfolio/competences.html" class="footer__lien">Compétences</a>
+          <a href="/portfolio/index.html#contact" class="footer__lien">Contact</a>
+      </nav>
+    </div>
+    <div class="conteneur">
+      <p class="footer__copyright">© MAURY Martin — Tous droits réservés</p>
+    </div>
+  </footer>
+
+</body>
+</html>

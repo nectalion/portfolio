@@ -1,0 +1,2284 @@
+/* ============================================================
+   PORTFOLIO — MAURY Martin
+   style.css — Feuille de styles commune à toutes les pages
+
+   Palette : #FFFFFF (blanc) | #212738 (bleu nuit) | #F97068 (corail)
+             + #C53D33 (corail foncé, réservé au texte pour le contraste)
+
+   Table des matières
+   ------------------
+   01. Police (chargée dans le <head> des pages)
+   02. Variables (design tokens)
+   03. Reset et styles de base
+   04. Utilitaires : titres, boutons, liens, badges
+   05. Navigation principale
+   06. Menu hamburger (mobile, CSS pur)
+   07. Mise en page générale (conteneur, sections, en-têtes)
+   08. Accueil — Héros
+   09. Accueil — Projets phares (vignettes) + aperçu des compétences
+   10. Accueil — Parcours (frise) + objectif
+   11. Accueil — Loisirs (cartes photo, mosaïque)
+   12. Accueil — Contact
+   13. Visionneuse photo plein écran (js/galerie.js)
+   14. Projets — Grille de cartes
+   15. Détail projet (2 colonnes + fiche)
+   16. Compétences (domaines + pastilles de niveau)
+   17. Pied de page
+   18. Animations
+   19. Responsive tablette (max-width: 900px)
+   20. Responsive mobile   (max-width: 700px)
+   ============================================================ */
+
+
+/* ============================================================
+   01. POLICE
+   ============================================================ */
+/* Inter (Google Fonts) est chargée par un <link> dans le <head> de chaque page :
+   le texte s'affiche plus vite qu'avec un @import ici. */
+
+
+/* ============================================================
+   02. VARIABLES
+   ============================================================ */
+:root {
+  /* Palette (3 couleurs) */
+  --blanc  : #FFFFFF;
+  --sombre : #212738;
+  --accent : #F97068;
+
+  /* Corail foncé pour le TEXTE sur fond clair et les fonds sous un texte blanc :
+     contraste ≥ 4,5:1 (norme WCAG AA), contre 2,8:1 pour le corail clair.
+     Le corail clair reste pour la décoration et sur les fonds sombres. */
+  --accent-texte : #C53D33;
+
+  /* Dérivées par transparence uniquement */
+  --sombre-05   : rgba(33, 39, 56, 0.05);
+  --sombre-10   : rgba(33, 39, 56, 0.10);
+  --sombre-20   : rgba(33, 39, 56, 0.20);
+  --sombre-70   : rgba(33, 39, 56, 0.70);   /* textes secondaires : contraste ≥ 4,5:1 */
+  --sombre-75   : rgba(33, 39, 56, 0.75);
+  --accent-pale : rgba(249, 112, 104, 0.12);
+  --blanc-70    : rgba(255, 255, 255, 0.70);
+  --blanc-15    : rgba(255, 255, 255, 0.15);
+  --blanc-08    : rgba(255, 255, 255, 0.08);
+
+  /* Typographie */
+  --police : 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Espacements */
+  --esp-xs : 0.5rem;   /*  8px */
+  --esp-sm : 1rem;     /* 16px */
+  --esp-md : 2rem;     /* 32px */
+  --esp-lg : 4rem;     /* 64px */
+  --esp-xl : 5rem;     /* 80px */
+
+  /* Transitions */
+  --t-vite  : 0.20s ease;
+  --t-norm  : 0.35s ease;
+  --t-lente : 0.60s ease;
+
+  /* Ombres */
+  --ombre-xs : 0 2px  8px rgba(33, 39, 56, 0.07);
+  --ombre-sm : 0 4px 20px rgba(33, 39, 56, 0.12);
+  --ombre-lg : 0 8px 40px rgba(33, 39, 56, 0.22);
+
+  /* Rayons */
+  --rayon    :  8px;
+  --rayon-lg : 16px;
+  --rayon-xl : 24px;
+
+  /* Mise en page */
+  --largeur-max : 1100px;
+  --hauteur-nav : 70px;
+}
+
+
+/* ============================================================
+   03. RESET ET STYLES DE BASE
+   ============================================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  /* Les ancres (#projets, #contact) ne passent pas sous la navbar fixe */
+  scroll-padding-top: calc(var(--hauteur-nav) + 1rem);
+}
+
+body {
+  font-family: var(--police);
+  background-color: var(--blanc);
+  color: var(--sombre);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul, ol { list-style: none; }
+
+/* Contour de focus visible pour la navigation au clavier */
+:focus-visible {
+  outline: 2px solid var(--accent-texte);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Sur fond sombre, le corail clair est le plus visible */
+.navbar :focus-visible,
+.contact :focus-visible,
+.footer :focus-visible { outline-color: var(--accent); }
+
+
+/* ============================================================
+   04. UTILITAIRES : TITRES, BOUTONS, LIENS, BADGES
+   ============================================================ */
+
+/* Titre de section (h1 des pages internes, h2 des sections) */
+.titre-section {
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--sombre);
+  line-height: 1.2;
+  margin-bottom: var(--esp-md);
+}
+
+/* Trait décoratif corail sous chaque titre */
+.titre-section::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 4px;
+  background-color: var(--accent);
+  border-radius: 2px;
+  margin-top: 0.65rem;
+}
+
+.titre-section--blanc { color: var(--blanc); }
+
+/* Petit sur-titre en capitales corail */
+.sur-titre {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-texte);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+/* --- Boutons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--police);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.75rem 1.6rem;
+  border-radius: var(--rayon);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--t-vite),
+              color            var(--t-vite),
+              transform        var(--t-vite),
+              box-shadow       var(--t-vite);
+}
+
+.btn--accent {
+  background-color: var(--accent-texte);
+  border-color: var(--accent-texte);
+  color: var(--blanc);
+  box-shadow: 0 4px 14px rgba(249, 112, 104, 0.35);
+}
+
+.btn--accent:hover {
+  background-color: var(--sombre);
+  border-color: var(--sombre);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(33, 39, 56, 0.25);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--accent-texte);
+  border-color: var(--accent-texte);
+}
+
+.btn--outline:hover {
+  background-color: var(--accent-texte);
+  color: var(--blanc);
+  transform: translateY(-2px);
+}
+
+/* Lien discret avec flèche (« ← Retour aux projets ») */
+.lien-retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--sombre-70);
+  margin-bottom: var(--esp-sm);
+  transition: color var(--t-vite), gap var(--t-vite);
+}
+
+.lien-retour:hover {
+  color: var(--sombre);
+  gap: 0.75rem;
+}
+
+/* Lien texte corail avec flèche (« Voir le projet → ») */
+.lien-fleche {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-texte);
+  transition: gap var(--t-vite);
+}
+
+.lien-fleche:hover { gap: 0.7rem; }
+
+/* --- Badges --- */
+
+/* Étiquette de catégorie (pilule corail pâle) */
+.tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-texte);
+  background-color: var(--accent-pale);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+}
+
+/* Badge de statut « En cours » (pastille qui pulse) */
+.statut {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blanc);
+  background-color: var(--accent-texte);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+}
+
+.statut::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--blanc);
+  animation: pulser 1.6s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   05. NAVIGATION PRINCIPALE
+   ============================================================ */
+
+/* « Aller au contenu » : invisible, apparaît à la première touche Tab */
+.lien-evitement {
+  position: fixed;
+  top: 0.8rem;
+  left: 0.8rem;
+  z-index: 1100;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--rayon);
+  background-color: var(--blanc);
+  color: var(--sombre);
+  font-weight: 600;
+  transform: translateY(-300%);
+}
+
+.lien-evitement:focus { transform: none; }
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--hauteur-nav);
+  background-color: var(--sombre);
+  box-shadow: var(--ombre-xs);
+  z-index: 1000;
+}
+
+.nav-conteneur {
+  max-width: var(--largeur-max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--esp-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.nav-logo {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--blanc);
+  white-space: nowrap;
+  transition: opacity var(--t-vite);
+}
+
+.nav-logo span { color: var(--accent); }
+
+.nav-logo:hover { opacity: 0.8; }
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-lien {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--blanc);
+  position: relative;
+  padding: 0.3rem 0;
+  transition: color var(--t-vite);
+}
+
+/* Soulignement animé */
+.nav-lien::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent);
+  border-radius: 1px;
+  transition: width var(--t-norm);
+}
+
+.nav-lien:hover,
+.nav-lien.actif { color: var(--accent); }
+
+.nav-lien:hover::after,
+.nav-lien.actif::after { width: 100%; }
+
+/* Bouton « CV ↓ » toujours visible */
+.nav-cv {
+  display: inline-block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--blanc);
+  background-color: var(--accent-texte);
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--rayon);
+  transition: background-color var(--t-vite), color var(--t-vite);
+}
+
+.nav-cv:hover {
+  background-color: var(--blanc);
+  color: var(--sombre);
+}
+
+
+/* ============================================================
+   06. MENU HAMBURGER (mobile, CSS pur — technique checkbox)
+   ============================================================ */
+/* Sur ordinateur le menu est toujours visible : la case est retirée
+   (et donc absente de la navigation au clavier). Voir la version mobile en section 20. */
+.nav-checkbox { display: none; }
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.nav-hamburger__trait {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--blanc);
+  border-radius: 1px;
+  transform-origin: center;
+  transition: transform var(--t-norm), opacity var(--t-vite);
+}
+
+/* Transformation en croix quand le menu est ouvert */
+.nav-checkbox:checked + .nav-conteneur .nav-hamburger__trait:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-checkbox:checked + .nav-conteneur .nav-hamburger__trait:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-checkbox:checked + .nav-conteneur .nav-hamburger__trait:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+
+/* ============================================================
+   07. MISE EN PAGE GÉNÉRALE
+   ============================================================ */
+
+/* Compense la hauteur de la navbar fixe */
+.corps-page { padding-top: var(--hauteur-nav); }
+
+.conteneur {
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 0 var(--esp-md);
+}
+
+/* Section standard (même rythme vertical partout) */
+.section { padding: var(--esp-lg) 0; }
+
+/* Variante sur fond légèrement teinté */
+.section--teinte { background-color: var(--sombre-05); }
+
+/* Titre de section + lien à droite (« Tous les projets → ») */
+.section__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: var(--esp-md);
+}
+
+.section__entete .titre-section { margin-bottom: 0; }
+
+/* En-tête des pages internes (Projets, Compétences) */
+.en-tete-page {
+  text-align: center;
+  padding: var(--esp-lg) 0 0;
+}
+
+.en-tete-page .titre-section { margin-bottom: var(--esp-sm); }
+
+.en-tete-page .titre-section::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.en-tete-page__sous-titre {
+  font-size: 1rem;
+  color: var(--sombre-70);
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+
+/* Page introuvable (404.html) */
+.page-404 {
+  padding: var(--esp-xl) 0;
+  text-align: center;
+}
+
+.page-404__code {
+  font-size: clamp(5rem, 14vw, 8rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -4px;
+  color: var(--accent);
+  margin-bottom: var(--esp-sm);
+}
+
+.page-404 .titre-section { margin-bottom: var(--esp-sm); }
+
+.page-404 .titre-section::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-404__texte {
+  max-width: 480px;
+  margin: 0 auto var(--esp-md);
+  color: var(--sombre-75);
+}
+
+.page-404__boutons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+
+/* ============================================================
+   08. ACCUEIL — HÉROS
+   ============================================================ */
+.hero {
+  padding: var(--esp-xl) 0 var(--esp-lg);
+  overflow: hidden;
+}
+
+.hero__grille {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--esp-lg);
+  align-items: center;
+}
+
+.hero__nom {
+  font-size: clamp(2.8rem, 6vw, 4.4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--sombre);
+  margin-bottom: 0.75rem;
+}
+
+/* Très gros texte : 3:1 suffit (WCAG), d'où un corail à peine plus soutenu que l'accent */
+.hero__prenom { color: #EC6158; }
+
+.hero__role {
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--sombre-75);
+  max-width: 560px;
+  margin-bottom: var(--esp-sm);
+}
+
+.hero__intro {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--sombre-70);
+  max-width: 540px;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: var(--esp-md);
+}
+
+/* Chiffres clés */
+.chiffres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-top: var(--esp-md);
+  padding-top: var(--esp-sm);
+  border-top: 1px solid var(--sombre-10);
+}
+
+.chiffre {
+  flex: 1 1 0;
+  min-width: 115px;
+  max-width: 190px;
+}
+
+.chiffre__valeur {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--sombre);
+}
+
+.chiffre__label {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--sombre-70);
+}
+
+.hero__photo-zone { position: relative; }
+
+/* Décor corail derrière la photo */
+.hero__photo-zone::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: -10px;
+  bottom: -20px;
+  background-color: var(--accent);
+  border-radius: var(--rayon-xl);
+  opacity: 0.18;
+}
+
+.hero__photo {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  border-radius: var(--rayon-xl);
+  box-shadow: var(--ombre-lg);
+}
+
+
+/* ============================================================
+   09. ACCUEIL — PROJETS PHARES (vignettes)
+   ============================================================ */
+.vignettes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.vignette {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--blanc);
+  border: 1px solid var(--sombre-10);
+  border-radius: var(--rayon-lg);
+  box-shadow: var(--ombre-xs);
+  overflow: hidden;
+  transition: transform var(--t-norm), box-shadow var(--t-norm);
+}
+
+.vignette:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ombre-sm);
+}
+
+.vignette__image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background-color: var(--sombre);
+  overflow: hidden;
+}
+
+.vignette__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-lente);
+}
+
+.vignette:hover .vignette__image img { transform: scale(1.05); }
+
+.vignette__image .statut {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+}
+
+.vignette__corps { padding: 1rem 1.1rem 1.2rem; }
+
+.vignette__meta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-texte);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.vignette__titre {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0.25rem 0 0.35rem;
+}
+
+/* Toute la vignette est cliquable */
+.vignette__lien::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.vignette__role {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--sombre-70);
+}
+
+
+/* Aperçu des compétences : 3 cartes, chacune mène à sa partie de la page Compétences */
+.apercu-comps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.apercu-comp {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--blanc);
+  border: 1px solid var(--sombre-10);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--rayon-lg);
+  box-shadow: var(--ombre-xs);
+  padding: 1.4rem 1.5rem;
+  transition: transform var(--t-norm), box-shadow var(--t-norm);
+}
+
+.apercu-comp:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ombre-sm);
+}
+
+.apercu-comp__nom {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+/* Toute la carte est cliquable */
+.apercu-comp__lien::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.apercu-comp__texte {
+  flex-grow: 1;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--sombre-75);
+}
+
+.apercu-comp__outils {
+  margin-top: 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-texte);
+}
+
+
+/* ============================================================
+   10. ACCUEIL — PARCOURS (frise horizontale) + OBJECTIF
+   ============================================================ */
+.frise {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+/* Ligne horizontale reliant les points */
+.frise::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background-color: var(--sombre-20);
+}
+
+.frise__etape {
+  display: flex;
+  flex-direction: column;
+}
+
+.frise__point {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--sombre-20);
+  border: 2px solid transparent;
+  margin-bottom: 1rem;
+}
+
+.frise__carte {
+  flex: 1;
+  background-color: var(--blanc);
+  border: 1px solid var(--sombre-10);
+  border-radius: var(--rayon-lg);
+  padding: 1.1rem 1.25rem;
+}
+
+.frise__annee {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent-texte);
+  margin-bottom: 0.3rem;
+}
+
+.frise__nom {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--sombre);
+  margin-bottom: 0.35rem;
+}
+
+.frise__lieu {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sombre-70);
+  margin-bottom: 0.2rem;
+}
+
+.frise__detail {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--sombre-70);
+}
+
+/* Étape en cours : point et carte corail */
+.frise__etape--actif .frise__point {
+  background-color: var(--accent-texte);
+  box-shadow: 0 0 0 4px rgba(249, 112, 104, 0.25);
+}
+
+.frise__etape--actif .frise__carte {
+  background-color: var(--accent-texte);
+  border-color: var(--accent-texte);
+}
+
+.frise__etape--actif .frise__annee,
+.frise__etape--actif .frise__lieu,
+.frise__etape--actif .frise__detail { color: var(--blanc); }
+
+.frise__etape--actif .frise__nom { color: var(--blanc); }
+
+/* Étape future : pointillés */
+.frise__etape--futur .frise__point {
+  background-color: var(--blanc);
+  border: 2px dashed var(--accent);
+}
+
+.frise__etape--futur .frise__carte {
+  background-color: transparent;
+  border: 2px dashed var(--sombre-20);
+}
+
+/* Expériences professionnelles, sous la frise */
+.experiences__titre {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: var(--esp-md) 0 0.75rem;
+}
+
+.experiences {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.experience {
+  background-color: var(--blanc);
+  border: 1px solid var(--sombre-10);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--rayon-lg);
+  padding: 1.1rem 1.25rem;
+}
+
+/* Phrase d'objectif sous la frise */
+.objectif {
+  margin-top: var(--esp-md);
+  padding: 1.1rem 1.4rem;
+  border-left: 4px solid var(--accent);
+  background-color: var(--blanc);
+  border-radius: var(--rayon);
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--sombre-75);
+}
+
+.objectif strong { color: var(--sombre); }
+
+
+/* ============================================================
+   11. ACCUEIL — LOISIRS
+   ============================================================ */
+
+/* Grandes cartes avec photos (cuisine, Lego, randonnée) */
+.loisirs-photos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--esp-sm);
+  margin-bottom: var(--esp-sm);
+}
+
+.loisir-carte {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--blanc);
+  border: 1px solid var(--sombre-10);
+  border-radius: var(--rayon-lg);
+  box-shadow: var(--ombre-xs);
+  overflow: hidden;
+}
+
+.loisir-carte__corps {
+  padding: var(--esp-sm) 1.25rem;
+  border-top: 3px solid var(--accent);
+}
+
+/* Petites cartes sans photo */
+.loisirs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--esp-sm);
+}
+
+.loisir {
+  background-color: var(--blanc);
+  border: 1px solid var(--sombre-10);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--rayon-lg);
+  padding: var(--esp-sm) 1.25rem;
+  box-shadow: var(--ombre-xs);
+}
+
+.loisir__nom {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--sombre);
+}
+
+.loisir__detail {
+  font-size: 0.82rem;
+  color: var(--sombre-70);
+}
+
+/*
+   Mosaïque de photos.
+   2 photos : côte à côte | 3 photos : 1 grande à gauche + 2 petites à droite
+*/
+.mosaique {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 130px 130px;
+  gap: 3px;
+  background-color: var(--sombre-10);
+}
+
+.mosaique--1                              { grid-template-columns: 1fr; }
+.mosaique--1 .mosaique__lien,
+.mosaique--2 .mosaique__lien             { grid-row: span 2; }
+.mosaique--3 .mosaique__lien:first-child { grid-row: span 2; }
+
+.mosaique__lien {
+  display: block;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.mosaique__lien img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-lente);
+}
+
+.mosaique__lien:hover img { transform: scale(1.06); }
+
+
+/* ============================================================
+   12. ACCUEIL — CONTACT
+   ============================================================ */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: var(--esp-md);
+  align-items: center;
+  background-color: var(--sombre);
+  border-radius: var(--rayon-xl);
+  padding: var(--esp-lg) var(--esp-lg);
+  box-shadow: var(--ombre-lg);
+}
+
+.contact__texte p {
+  color: var(--blanc-70);
+  margin-bottom: var(--esp-md);
+  max-width: 360px;
+}
+
+.contact__tuiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.tuile-contact {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.85rem;
+  align-items: center;
+  padding: 0.9rem 1rem;
+  background-color: var(--blanc-08);
+  border: 1px solid var(--blanc-15);
+  border-radius: var(--rayon-lg);
+  transition: background-color var(--t-vite), border-color var(--t-vite), transform var(--t-vite);
+}
+
+.tuile-contact:first-child,
+.tuile-contact:last-child { grid-column: 1 / -1; }   /* Email et GitHub : toute la largeur */
+
+.tuile-contact:hover {
+  background-color: var(--blanc-15);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.tuile-contact__icone {
+  grid-row: span 2;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--accent-pale);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.tuile-contact__label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.tuile-contact__valeur {
+  font-size: 0.88rem;
+  color: var(--blanc);
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+
+/* ============================================================
+   13. VISIONNEUSE PHOTO PLEIN ÉCRAN (créée par js/galerie.js)
+   ============================================================ */
+.galerie-ouverte { overflow: hidden; }
+
+.galerie-boite {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--esp-md);
+  border: 0;
+  background-color: rgba(33, 39, 56, 0.96);
+  color: var(--blanc);
+}
+
+.galerie-boite[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.galerie-boite::backdrop { background-color: rgba(33, 39, 56, 0.96); }
+
+.galerie-boite__cadre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: zoom-out;
+}
+
+.galerie-boite__image {
+  max-width: min(100%, 1200px);
+  max-height: calc(100vh - 9rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-lg);
+  cursor: default;
+}
+
+.galerie-boite__legende {
+  max-width: 60ch;
+  font-size: 0.9rem;
+  color: var(--blanc-70);
+  text-align: center;
+  cursor: default;
+}
+
+.galerie-boite__bouton {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--blanc-15);
+  color: var(--blanc);
+  font: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--t-vite);
+}
+
+.galerie-boite__bouton:hover { background-color: var(--accent); }
+.galerie-boite__bouton:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.galerie-boite__bouton[hidden] { display: none; }
+
+.galerie-boite__fermer    { top: 1rem; right: 1rem; }
+.galerie-boite__precedent { left: 1rem;  top: 50%; transform: translateY(-50%); }
+.galerie-boite__suivant   { right: 1rem; top: 50%; transform: translateY(-50%); }
+
+
+/* ============================================================
+   14. PROJETS — GRILLE DE CARTES
+   ============================================================ */
+.grille-projets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--esp-md) 1.5rem;
+}
+
+.carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--blanc);
+  border: 1px solid var(--sombre-10);
+  border-radius: var(--rayon-lg);
+  box-shadow: var(--ombre-xs);
+  overflow: hidden;
+  transition: transform var(--t-norm), box-shadow var(--t-norm);
+}
+
+.carte:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--ombre-lg);
+}
+
+.carte__image-zone {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--sombre);
+}
+
+.carte__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-lente);
+}
+
+.carte:hover .carte__image { transform: scale(1.05); }
+
+.carte__image-zone .statut {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+}
+
+.carte__corps {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+/* Étiquette puis année/équipe sur deux lignes : même alignement
+   sur toutes les cartes, quelle que soit la longueur de l'étiquette */
+.carte__entete {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.carte__meta {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--sombre-70);
+}
+
+.carte__titre {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--sombre);
+  margin-bottom: 0.5rem;
+}
+
+.carte__description {
+  flex-grow: 1;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--sombre-75);
+  margin-bottom: var(--esp-sm);
+}
+
+/* « Mon rôle » : ce que j'ai fait moi-même */
+.carte__role {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--sombre-75);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--sombre-10);
+  margin-bottom: var(--esp-sm);
+}
+
+.carte__role strong { color: var(--sombre); }
+
+/* Toute la carte devient cliquable via le lien « Voir le projet » */
+.carte__lien::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* Carte mise en avant (projet en cours) : pleine largeur, image à gauche */
+.carte--vedette {
+  grid-column: 1 / -1;
+  flex-direction: row;
+}
+
+.carte--vedette .carte__image-zone {
+  flex: 0 0 55%;
+  aspect-ratio: auto;
+  min-height: 300px;
+}
+
+.carte--vedette .carte__corps {
+  justify-content: center;
+  padding: var(--esp-md);
+}
+
+.carte--vedette .carte__titre { font-size: 1.5rem; }
+
+.carte--vedette .carte__description { flex-grow: 0; }
+
+
+/* ============================================================
+   15. DÉTAIL PROJET (2 colonnes + fiche)
+   ============================================================ */
+.detail-projet { padding: var(--esp-md) 0 var(--esp-lg); }
+
+.detail__titre {
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  color: var(--sombre);
+  margin-bottom: var(--esp-md);
+}
+
+.detail__titre::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 4px;
+  background-color: var(--accent);
+  border-radius: 2px;
+  margin-top: 0.85rem;
+}
+
+/*
+   Grille : média + contenu à gauche, fiche à droite.
+   Sur mobile : média → fiche → contenu (voir section 20).
+*/
+.detail__grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas:
+    "media   fiche"
+    "contenu fiche";
+  gap: var(--esp-md) 3rem;
+  align-items: start;
+}
+
+.detail__media   { grid-area: media; }
+.detail__contenu {
+  grid-area: contenu;
+  container-type: inline-size;   /* le schéma .blocs s'adapte à la largeur de cette colonne */
+}
+
+.detail__zoom {
+  display: block;
+  border-radius: var(--rayon-lg);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.detail__image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background-color: var(--sombre);
+  border-radius: var(--rayon-lg);
+  box-shadow: var(--ombre-sm);
+  transition: transform var(--t-lente);
+}
+
+.detail__zoom:hover .detail__image { transform: scale(1.02); }
+
+/* Fiche synthétique : colonne de droite, reste visible au défilement */
+.fiche {
+  grid-area: fiche;
+  position: sticky;
+  top: calc(var(--hauteur-nav) + 1.5rem);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--sombre-05);
+  border: 1px solid var(--sombre-10);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--rayon-lg);
+  padding: 0.5rem 1.4rem;
+}
+
+.fiche__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--sombre-10);
+}
+
+.fiche__item:last-child { border-bottom: none; }
+
+.fiche__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-texte);
+}
+
+.fiche__valeur {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sombre);
+}
+
+
+/* Texte du projet */
+.detail__h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--sombre);
+  margin: var(--esp-md) 0 0.75rem;
+}
+
+.detail__contenu > .detail__h2:first-child { margin-top: 0; }
+
+.detail__texte {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--sombre-75);
+  margin-bottom: var(--esp-sm);
+}
+
+/* Chiffres clés dans une page projet : grille régulière (4 colonnes, 2 sur mobile) */
+.detail__contenu .chiffres {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem 1.25rem;
+  margin: 0 0 var(--esp-sm);
+}
+
+.detail__contenu .chiffre { min-width: 0; max-width: none; }
+
+.detail__contenu .chiffre__valeur { font-size: 1.35rem; }
+
+@media (max-width: 700px) {
+  .detail__contenu .chiffres { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Liste à puces corail dans le texte d'un projet (ex. « Mon rôle ») */
+.detail__liste { margin-bottom: var(--esp-sm); }
+
+.detail__liste li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--sombre-75);
+  margin-bottom: 0.35rem;
+}
+
+.detail__liste li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+.detail__liste strong { color: var(--sombre); font-weight: 600; }
+
+/* Schéma fonctionnel : Percevoir → Décider → Agir, et Alimenter en dessous.
+   Étroit : les blocs s'empilent. Large (container) : ils forment une chaîne. */
+.blocs {
+  --fleche: 1.75rem;
+  display: grid;
+  gap: var(--fleche);
+  margin-bottom: var(--esp-sm);
+}
+
+.bloc {
+  position: relative;
+  border: 1px solid var(--sombre-10);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--rayon);
+  padding: 0.85rem 1rem;
+}
+
+.bloc:nth-child(-n+2)::after {
+  content: '↓';
+  content: '↓' / '';   /* flèche décorative : non lue par les lecteurs d'écran */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--fleche);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--accent-texte);
+}
+
+/* L'énergie alimente les trois autres blocs */
+.bloc:nth-child(4) {
+  background-color: var(--sombre-05);
+  border-top-color: var(--sombre);
+}
+
+@container (min-width: 600px) {
+  .blocs {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 0.75rem;
+  }
+
+  .bloc:nth-child(-n+2)::after {
+    content: '→';
+    content: '→' / '';
+    top: 0;
+    bottom: 0;
+    left: 100%;
+    right: auto;
+    width: var(--fleche);
+    height: auto;
+  }
+
+  .bloc:nth-child(4) { grid-column: 1 / -1; }
+
+  .bloc:nth-child(-n+3) .bloc__nom { flex-direction: column; }
+}
+
+/* Le mot simple en grand, le terme du métier en petit à côté (en dessous dans la chaîne) */
+.bloc__nom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--sombre);
+  margin-bottom: 0.3rem;
+}
+
+.bloc__terme {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-texte);
+}
+
+.bloc__texte {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--sombre-75);
+}
+
+/* Galerie de photos supplémentaires (cliquables) */
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: var(--esp-sm);
+}
+
+.galerie__lien {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rayon-lg);
+  overflow: hidden;
+  background-color: var(--sombre);
+  box-shadow: var(--ombre-sm);
+  cursor: zoom-in;
+}
+
+/* Section « Galerie photos » des pages projet : masquée tant qu'aucune photo n'est trouvée */
+.galerie-projet[hidden] { display: none; }
+
+.galerie-projet__entete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.galerie-projet__aide {
+  grid-column: 1 / -1;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  border-radius: var(--rayon);
+  background-color: var(--accent-pale);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--sombre-75);
+}
+
+.galerie-projet__nombre {
+  font-size: 0.82rem;
+  color: var(--sombre-70);
+  white-space: nowrap;
+}
+
+.galerie__lien img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-lente);
+}
+
+.galerie__lien:hover img { transform: scale(1.05); }
+
+.galerie__item figcaption {
+  font-size: 0.82rem;
+  color: var(--sombre-70);
+  margin-top: 0.5rem;
+}
+
+/* Encadré d'information (ex. projet en cours) */
+.encadre {
+  background-color: var(--accent-pale);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--rayon);
+  padding: 1rem 1.25rem;
+  font-size: 0.92rem;
+  color: var(--sombre);
+  margin-bottom: var(--esp-sm);
+}
+
+/* Navigation bas de page : retour + projet suivant */
+.detail__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--sombre-10);
+  padding-top: var(--esp-md);
+  margin-top: var(--esp-md);
+}
+
+
+/* ============================================================
+   16. COMPÉTENCES (points forts + compétences du BUT + « et aussi »)
+   ============================================================ */
+
+/* Section avec moins d'espace vertical (juste sous l'en-tête de page) */
+.section--serree { padding: var(--esp-md) 0 var(--esp-lg); }
+
+/* Petite note à droite d'un titre de section */
+.section__note {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--sombre-70);
+}
+
+/* --- Points forts --- */
+.points-forts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.point-fort {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--sombre);
+  color: var(--blanc);
+  border-radius: var(--rayon-lg);
+  padding: 1.5rem;
+  box-shadow: var(--ombre-sm);
+}
+
+.point-fort__num {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.point-fort__titre {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0.35rem 0 0.5rem;
+}
+
+.point-fort__texte {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--blanc-70);
+}
+
+
+
+
+
+/* --- Compétences du BUT (3 colonnes) --- */
+.comps-but {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.comp-but {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--blanc);
+  border: 1px solid var(--sombre-10);
+  border-radius: var(--rayon-lg);
+  box-shadow: var(--ombre-xs);
+  padding: 1.5rem;
+}
+
+.comp-but__entete {
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid var(--sombre-10);
+}
+
+.comp-but__code {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--blanc);
+  background-color: var(--accent-texte);
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+}
+
+.comp-but__verbe {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  color: var(--sombre);
+  margin-top: 0.5rem;
+}
+
+.comp-but__officiel {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--sombre-70);
+}
+
+.comp-but__clair {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  font-weight: 500;
+  color: var(--sombre);
+}
+
+.comp-but__sous-titre {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-texte);
+  margin: 1.1rem 0 0.45rem;
+}
+
+/* Liste « Ce que je sais faire » avec puces corail */
+.comp-but__liste li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--sombre-75);
+  margin-bottom: 0.35rem;
+}
+
+.comp-but__liste li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+/* Section « Mes outils » : une carte par outil, avec à quoi il m'a servi */
+.outils-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.outil-carte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background-color: var(--blanc);
+  border: 1px solid var(--sombre-10);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--rayon-lg);
+  box-shadow: var(--ombre-xs);
+  padding: 1.1rem 1.25rem;
+}
+
+.outil-carte__nom {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--sombre);
+}
+
+.outil-carte__role {
+  flex-grow: 1;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--sombre-75);
+}
+
+.outil-carte__usage {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-texte);
+}
+
+.outil-carte__comp {
+  display: block;
+  font-weight: 500;
+  color: var(--sombre-70);
+}
+
+/* Preuves : lien vers le projet + ce que j'y ai fait */
+.preuves {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.preuves li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.55rem 0.75rem;
+  background-color: var(--sombre-05);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+}
+
+.preuve__projet {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--sombre);
+  transition: color var(--t-vite);
+}
+
+.preuve__projet:hover { color: var(--accent-texte); }
+
+.preuve__projet::after { content: ' →'; color: var(--accent-texte); }
+
+.preuve__texte {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--sombre-70);
+}
+
+/* --- Et aussi : savoir-être, logiciels, bases --- */
+.et-aussi {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem 2rem;
+}
+
+.et-aussi__titre {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--sombre);
+  margin-bottom: 0.6rem;
+}
+
+.et-aussi__pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pastille {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--sombre);
+  background-color: var(--blanc);
+  border: 1px solid var(--sombre-20);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+}
+
+
+/* ============================================================
+   17. PIED DE PAGE (bande compacte)
+   ============================================================ */
+.footer {
+  background-color: var(--sombre);
+  padding: var(--esp-md) 0 1.25rem;
+}
+
+.footer__ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.footer__identite {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.footer__logo {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--blanc);
+}
+
+.footer__logo span { color: var(--accent); }
+
+.footer__tagline {
+  font-size: 0.8rem;
+  color: var(--blanc-70);
+}
+
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+}
+
+.footer__lien {
+  font-size: 0.88rem;
+  color: var(--blanc-70);
+  transition: color var(--t-vite);
+}
+
+.footer__lien:hover { color: var(--accent); }
+
+/* Icônes de contact rondes */
+.footer__icones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.footer__icone {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--blanc-08);
+  border: 1px solid var(--blanc-15);
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background-color var(--t-vite), color var(--t-vite), transform var(--t-vite);
+}
+
+/* Icônes SVG du pied de page et des tuiles contact.
+   Elles prennent la couleur du texte : corail, puis blanc au survol. */
+
+/* Logos pleins : GitHub, LinkedIn */
+.icone-github,
+.icone-plein {
+  width: 1.15em;
+  height: 1.15em;
+  fill: currentColor;
+}
+
+/* Icônes au trait : e-mail, téléphone, CV (document avec flèche) */
+.icone-trait,
+.icone-cv {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footer__icone:hover {
+  background-color: var(--accent-texte);
+  color: var(--blanc);
+  transform: translateY(-2px);
+}
+
+.footer__copyright {
+  padding-top: 1rem;
+  border-top: 1px solid var(--blanc-15);
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--blanc-70);
+}
+
+
+/* ============================================================
+   18. ANIMATIONS
+   ============================================================ */
+
+/* Pastille qui pulse (badge « En cours ») */
+@keyframes pulser {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+/* Respect du réglage « réduire les animations » du système */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ============================================================
+   19. RESPONSIVE — TABLETTE (max-width: 900px)
+   ============================================================ */
+@media (max-width: 900px) {
+
+  /* Navigation un peu plus serrée */
+  .nav-menu { gap: 1.4rem; }
+
+  /* Héros : photo plus petite, toujours à côté du texte */
+  .hero { padding-top: var(--esp-lg); }
+
+  .hero__grille {
+    grid-template-columns: 1fr clamp(200px, 28vw, 250px);
+    gap: 2.5rem;
+  }
+
+  .hero__photo {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .chiffres { gap: 1rem 1.25rem; }
+
+  /* Vignettes et cartes : 2 colonnes */
+  .vignettes,
+  .grille-projets { grid-template-columns: repeat(2, 1fr); }
+
+  .loisirs-photos { grid-template-columns: 1fr 1fr; }
+
+  .loisirs-photos .mosaique { grid-template-rows: 150px 150px; }
+
+  /* Contact : texte au-dessus des tuiles */
+  .contact {
+    grid-template-columns: 1fr;
+    padding: var(--esp-md);
+  }
+
+  /* Détail projet : fiche sous l'image, plus de colonne latérale */
+  .detail__grille {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "media"
+      "fiche"
+      "contenu";
+  }
+
+  .fiche {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 1.5rem;
+  }
+
+  .fiche__item { border-bottom: none; }
+
+  .fiche__item:last-child { grid-column: 1 / -1; }   /* Résultat : toute la largeur */
+
+  /* Compétences : une colonne */
+  .points-forts,
+  .comps-but { grid-template-columns: 1fr; }
+}
+
+
+/* ============================================================
+   20. RESPONSIVE — MOBILE (max-width: 700px)
+   ============================================================ */
+@media (max-width: 700px) {
+
+  /* Espacements globaux réduits */
+  :root {
+    --esp-lg : 2.5rem;
+    --esp-xl : 3rem;
+  }
+
+  .conteneur     { padding: 0 var(--esp-sm); }
+  .nav-conteneur { padding: 0 var(--esp-sm); }
+
+  /* ---- Navigation ---- */
+  .nav-hamburger { display: flex; }
+
+  /* Case du menu : invisible mais atteignable au clavier (Tab, puis Espace)
+     et annoncée « Menu » par les lecteurs d'écran */
+  .nav-checkbox {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Quand la case a le focus clavier, le contour s'affiche sur le hamburger */
+  .nav-checkbox:focus-visible + .nav-conteneur .nav-hamburger {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: var(--hauteur-nav);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--esp-xs) 0 var(--esp-sm);
+    background-color: var(--sombre);
+    border-bottom: 2px solid var(--accent);
+    box-shadow: var(--ombre-sm);
+  }
+
+  .nav-checkbox:checked + .nav-conteneur .nav-menu { display: flex; }
+
+  .nav-menu > li { border-bottom: 1px solid var(--blanc-15); }
+  .nav-menu > li:last-child { border-bottom: none; padding: var(--esp-sm) var(--esp-sm) 0; }
+
+  .nav-lien {
+    display: block;
+    padding: 0.85rem var(--esp-sm);
+    font-size: 1rem;
+  }
+
+  .nav-lien::after { display: none; }
+
+  .nav-cv {
+    display: block;
+    text-align: center;
+    padding: 0.75rem;
+    font-size: 1rem;
+  }
+
+  /* ---- Héros ---- */
+  .hero { padding: var(--esp-md) 0 var(--esp-lg); }
+
+  .hero__nom {
+    font-size: 2.4rem;
+    letter-spacing: -1px;
+  }
+
+  /* Une colonne, photo au-dessus */
+  .hero__grille {
+    grid-template-columns: 1fr;
+    gap: var(--esp-md);
+  }
+
+  .hero__photo-zone {
+    order: -1;
+    width: 100%;
+    max-width: 240px;
+    margin: 0 auto;
+  }
+
+  .hero__photo { height: 280px; }
+
+  .hero__cta .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .chiffres { gap: 0.75rem 1.5rem; }
+
+  .chiffre { max-width: none; flex: 1 1 40%; }
+
+  /* ---- Projets phares : vignettes horizontales compactes ---- */
+  .vignettes { grid-template-columns: 1fr; gap: 0.75rem; }
+
+  .vignette { flex-direction: row; }
+
+  .vignette__image {
+    flex: 0 0 112px;
+    aspect-ratio: auto;
+  }
+
+  .vignette__image .statut {
+    top: 0.4rem;
+    left: 0.4rem;
+    font-size: 0.6rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .vignette__corps { padding: 0.75rem 0.9rem; }
+
+  .section__entete { align-items: flex-start; flex-direction: column; }
+
+  .apercu-comps { grid-template-columns: 1fr; gap: 0.75rem; }
+
+  .apercu-comp { padding: 1.1rem 1.25rem; }
+
+  /* ---- Frise : verticale ---- */
+  .frise {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-left: 1.75rem;
+  }
+
+  .frise::before {
+    top: 0;
+    bottom: 0;
+    left: 7px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .frise__etape { position: relative; }
+
+  .frise__point {
+    position: absolute;
+    left: -1.75rem;
+    top: 1.1rem;
+    margin: 0;
+  }
+
+  .frise__carte { padding: var(--esp-sm); }
+
+  .experiences { grid-template-columns: 1fr; gap: 0.75rem; }
+
+  /* ---- Loisirs ---- */
+  .loisirs-photos { grid-template-columns: 1fr; }
+
+  .loisirs { grid-template-columns: 1fr; gap: 0.75rem; }
+
+  .loisir { padding: 0.75rem 0.9rem; }
+
+  .mosaique,
+  .loisirs-photos .mosaique { grid-template-rows: 100px 100px; }
+
+  .loisir-carte__corps { padding: 0.75rem 1rem; }
+
+  /* ---- Contact ---- */
+  .contact {
+    padding: var(--esp-md) 1.25rem;
+    border-radius: var(--rayon-lg);
+  }
+
+  .contact__tuiles { grid-template-columns: 1fr; }
+
+  .contact__texte .btn { width: 100%; justify-content: center; }
+
+  /* ---- Visionneuse ---- */
+  .galerie-boite { padding: 4rem var(--esp-xs) 5rem; }
+  .galerie-boite__image { max-height: calc(100vh - 12rem); }
+  .galerie-boite__precedent,
+  .galerie-boite__suivant { top: auto; bottom: 1rem; transform: none; }
+
+  /* ---- Projets ---- */
+  .grille-projets { grid-template-columns: 1fr; }
+
+  .carte--vedette { flex-direction: column; }
+
+  .carte--vedette .carte__image-zone {
+    flex: none;
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+
+  .carte--vedette .carte__corps { padding: 1.5rem; }
+
+  .carte--vedette .carte__titre { font-size: 1.15rem; }
+
+  /* ---- Détail projet ---- */
+  .fiche { column-gap: 1rem; padding: 0.4rem 1.1rem; }
+
+  .fiche__item { padding: 0.6rem 0; }
+
+  .galerie { grid-template-columns: repeat(2, 1fr); }
+
+  .detail__nav { flex-direction: column; }
+
+  .detail__nav .btn { justify-content: center; }
+
+  /* ---- Pied de page : centré, empilé ---- */
+  .footer__ligne {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .footer__identite { align-items: center; }
+
+  .footer__nav { justify-content: center; }
+
+  /* ---- Compétences ---- */
+  .et-aussi { grid-template-columns: 1fr; }
+
+  .point-fort,
+  .comp-but { padding: 1.25rem; }
+}

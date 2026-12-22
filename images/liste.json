@@ -1,0 +1,9 @@
+---
+layout: null
+---
+{% comment %}
+  Liste des photos des projets, lue par js/galerie.js.
+  GitHub Pages remplit ce fichier tout seul à chaque publication : ne rien modifier ici.
+  Pour ajouter une photo, il suffit de la déposer dans images/projets/<nom-du-projet>/.
+{% endcomment %}
+[{% for fichier in site.static_files %}{% if fichier.path contains '/images/projets/' %}{{ fichier.path | jsonify }},{% endif %}{% endfor %}""]

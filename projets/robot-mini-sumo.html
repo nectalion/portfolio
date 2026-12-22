@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robot mini-sumo — MAURY Martin</title>
+  <meta name="description" content="Un petit robot autonome qui trouve son adversaire et le pousse hors du ring. Martin MAURY, étudiant en BUT GEII, en est le chef de projet et a routé la carte." />
+  <meta name="author" content="MAURY Martin" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="icon" href="../images/site/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#212738" />
+  <script src="../js/menu.js" defer></script>
+  <script src="../js/galerie.js" defer></script>
+
+  <!-- Aperçu du lien sur LinkedIn et les messageries (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Martin Maury — Portfolio" />
+  <meta property="og:title" content="Robot mini-sumo — MAURY Martin" />
+  <meta property="og:description" content="Un petit robot autonome qui trouve son adversaire et le pousse hors du ring. Martin MAURY, étudiant en BUT GEII, en est le chef de projet et a routé la carte." />
+  <meta property="og:url" content="https://nectalion.github.io/portfolio/projets/robot-mini-sumo.html" />
+  <meta property="og:image" content="https://nectalion.github.io/portfolio/images/site/apercu-robot-mini-sumo.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Robot mini-sumo : projet de Martin MAURY, étudiant en BUT GEII" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body class="corps-page">
+
+  <a href="#contenu-principal" class="lien-evitement">Aller au contenu</a>
+
+  <!-- ===================================================
+       NAVIGATION PRINCIPALE (identique sur toutes les pages)
+       Le lien de la page courante porte la classe "actif".
+       =================================================== -->
+  <nav class="navbar" aria-label="Navigation principale">
+    <!-- Case à cocher masquée : ouvre / ferme le menu mobile (CSS pur).
+         Elle reste atteignable au clavier (Tab, puis Espace) et par les lecteurs d'écran. -->
+    <input type="checkbox" id="nav-toggle" class="nav-checkbox" aria-label="Menu" aria-controls="menu-principal" />
+    <div class="nav-conteneur">
+
+      <a href="../index.html" class="nav-logo">Martin <span>Maury</span></a>
+
+      <label for="nav-toggle" class="nav-hamburger" aria-hidden="true">
+        <span class="nav-hamburger__trait"></span>
+        <span class="nav-hamburger__trait"></span>
+        <span class="nav-hamburger__trait"></span>
+      </label>
+
+      <ul class="nav-menu" id="menu-principal">
+        <li><a href="../index.html" class="nav-lien">Accueil</a></li>
+        <li><a href="../projets.html" class="nav-lien actif" aria-current="page">Projets</a></li>
+        <li><a href="../competences.html" class="nav-lien">Compétences</a></li>
+        <li><a href="../index.html#contact" class="nav-lien">Contact</a></li>
+        <li><a href="../documents/cv-martin-maury.pdf" class="nav-cv" download>CV ↓</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="contenu-principal">
+    <article class="detail-projet">
+      <div class="conteneur">
+
+        <a href="../projets.html" class="lien-retour">← Retour aux projets</a>
+
+        <p class="sur-titre">Électronique · Systèmes embarqués — BUT GEII 2e année</p>
+        <h1 class="detail__titre">Robot mini-sumo</h1>
+
+        <div class="detail__grille">
+
+          <div class="detail__media">
+        <a href="../images/projets/robot-mini-sumo/couverture.jpg" class="detail__zoom" aria-label="Agrandir la photo">
+          <img src="../images/projets/robot-mini-sumo/couverture.jpg" alt="Prototype du robot mini-sumo en test sur une table de TP : carte électronique sur châssis en bois, motoréducteur et capteurs reliés par des fils" class="detail__image"
+               width="1400" height="875" />
+        </a>
+          </div>
+
+          <!-- Fiche synthétique -->
+          <aside class="fiche" aria-label="Fiche du projet">
+            <div class="fiche__item"><span class="fiche__label">Statut</span><span class="statut">En cours</span></div>
+            <div class="fiche__item"><span class="fiche__label">Année</span><span class="fiche__valeur">2e année de BUT</span></div>
+            <div class="fiche__item"><span class="fiche__label">Équipe</span><span class="fiche__valeur">Équipe de 5</span></div>
+            <div class="fiche__item"><span class="fiche__label">Mon rôle</span><span class="fiche__valeur">Chef de projet, schéma et routage de la carte, soudure CMS</span></div>
+            <div class="fiche__item"><span class="fiche__label">Résultat</span><span class="fiche__valeur">5&nbsp;essais sur&nbsp;5 réussis, puis carte fabriquée et soudée</span></div>
+          </aside>
+
+          <div class="detail__contenu">
+          <h2 class="detail__h2">Contexte</h2>
+          <p class="detail__texte">
+            Un robot mini-sumo est un petit robot autonome qui affronte un autre robot sur un ring rond, le dohyo&nbsp;: le premier poussé hors du ring a perdu. Une fois le départ donné par la télécommande de l'arbitre, personne ne le pilote. Il doit trouver son adversaire et rester sur le ring tout seul.
+          </p>
+          <p class="detail__texte">
+            En 2e année de BUT GEII, je conçois ce robot avec une équipe de cinq, dont je suis le chef de projet. Le cahier des charges des enseignants fixe les règles&nbsp;: moins de 10&nbsp;×&nbsp;10&nbsp;cm, moins de 500&nbsp;g, moins de 120&nbsp;€ de composants et 84&nbsp;heures de travail.
+          </p>
+
+          <h2 class="detail__h2">Mon rôle</h2>
+          <p class="detail__texte">
+            En tant que chef de projet, j'organise le travail de l'équipe et je valide les dossiers techniques remis aux enseignants, nos «&nbsp;clients&nbsp;». Côté technique, j'ai pris en charge&nbsp;:
+          </p>
+          <ul class="detail__liste">
+            <li>le <strong>schéma électrique</strong>, avec un camarade&nbsp;: le plan qui indique comment tous les composants sont reliés entre eux&nbsp;;</li>
+            <li>le <strong>cœur de la carte</strong>&nbsp;: j'ai fait le bilan de toutes les connexions du microcontrôleur, le «&nbsp;cerveau&nbsp;» du robot (un ATmega328P), pour vérifier que nos choix étaient réalisables. 22 de ses 23 broches sont utilisées&nbsp;;</li>
+            <li>le <strong>routage</strong>, seul&nbsp;: le dessin sous KiCad des pistes de cuivre qui relient les composants, sur les deux faces de la carte&nbsp;;</li>
+            <li>la <strong>soudure des composants CMS</strong>, des composants de quelques millimètres soudés directement à la surface de la carte&nbsp;;</li>
+            <li>une partie du <strong>code de test des moteurs</strong>.</li>
+          </ul>
+          <p class="detail__texte">
+            J'ai aussi co-rédigé les dossiers de conception et de fabrication du robot.
+          </p>
+
+          <h2 class="detail__h2">Comment fonctionne le robot</h2>
+          <p class="detail__texte">
+            On peut décrire le robot comme un petit organisme&nbsp;: des sens, un cerveau, des muscles et une source d'énergie.
+          </p>
+          <div class="blocs">
+            <div class="bloc">
+              <p class="bloc__nom">Percevoir <span class="bloc__terme">acquisition</span></p>
+              <p class="bloc__texte">Trois capteurs de distance à laser (VL53L3CX) repèrent l'adversaire. Quatre capteurs optiques sous le robot (CNY70) voient la ligne blanche du bord du ring. Un récepteur infrarouge attend le signal de départ.</p>
+            </div>
+            <div class="bloc">
+              <p class="bloc__nom">Décider <span class="bloc__terme">traitement</span></p>
+              <p class="bloc__texte">Un microcontrôleur ATmega328P, programmé en C++ (Arduino), lit les capteurs et choisit quoi faire&nbsp;: chercher l'adversaire, foncer, ou reculer avant la ligne blanche.</p>
+            </div>
+            <div class="bloc">
+              <p class="bloc__nom">Agir <span class="bloc__terme">action</span></p>
+              <p class="bloc__texte">Deux moteurs à réducteur, commandés par un pont en H (DRV8835), font avancer, reculer, tourner ou freiner le robot.</p>
+            </div>
+            <div class="bloc">
+              <p class="bloc__nom">Alimenter <span class="bloc__terme">énergie</span></p>
+              <p class="bloc__texte">Une batterie de 7,4&nbsp;V, protégée contre un branchement à l'envers. Les moteurs s'arrêtent si elle descend sous 6,6&nbsp;V, pour ne pas l'abîmer.</p>
+            </div>
+          </div>
+          <p class="detail__texte">
+            Chaque composant a été choisi et justifié face au cahier des charges. Par exemple, nous avons écarté les capteurs Sharp, dont la plage de mesure ne convenait pas. Le pont en H supporte 1,2&nbsp;A par moteur, plus que les 1,13&nbsp;A d'un moteur bloqué.
+          </p>
+
+          <h2 class="detail__h2">La carte électronique</h2>
+          <p class="detail__texte">
+            Tous ces éléments sont reliés par une carte de 6&nbsp;×&nbsp;6,5&nbsp;cm, que j'ai routée. Pour les spécialistes&nbsp;: carte double face avec plan de masse, pistes de puissance de 0,8 à 2&nbsp;mm, composants CMS en boîtier 1206.
+          </p>
+          <dl class="chiffres">
+            <div class="chiffre">
+              <dt class="chiffre__valeur">60&nbsp;×&nbsp;65&nbsp;mm</dt>
+              <dd class="chiffre__label">Taille de la carte</dd>
+            </div>
+            <div class="chiffre">
+              <dt class="chiffre__valeur">46</dt>
+              <dd class="chiffre__label">Composants, dont 27 CMS</dd>
+            </div>
+            <div class="chiffre">
+              <dt class="chiffre__valeur">62&nbsp;€&nbsp;HT</dt>
+              <dd class="chiffre__label">Coût des composants électroniques</dd>
+            </div>
+            <div class="chiffre">
+              <dt class="chiffre__valeur">5 / 5</dt>
+              <dd class="chiffre__label">Essais réussis avant fabrication</dd>
+            </div>
+          </dl>
+
+          <h2 class="detail__h2">Tester avant de fabriquer</h2>
+          <p class="detail__texte">
+            Avant de fabriquer la carte, nous avons testé chaque fonction séparément sur une carte Arduino, qui utilise le même microcontrôleur. Les cinq essais sont réussis&nbsp;:
+          </p>
+          <ul class="detail__liste">
+            <li>l'adversaire est détecté à 25&nbsp;cm, même sous un éclairage fort&nbsp;;</li>
+            <li>les capteurs du dessous distinguent nettement le noir du ring de la ligne blanche&nbsp;;</li>
+            <li>le signal de départ de la télécommande est reçu à 1&nbsp;m&nbsp;;</li>
+            <li>les moteurs avancent, reculent et freinent sur commande&nbsp;;</li>
+            <li>la carte reste éteinte si la batterie est branchée à l'envers, et l'interrupteur coupe bien tout.</li>
+          </ul>
+          <p class="detail__texte">
+            Le principal obstacle&nbsp;: les trois capteurs de distance avaient la même adresse sur leur bus de communication (I2C), comme trois maisons avec le même numéro. Nous les allumons donc un par un au démarrage pour donner à chacun une adresse différente.
+          </p>
+
+          <section class="galerie-projet" data-galerie="robot-mini-sumo" aria-labelledby="titre-galerie" hidden>
+            <div class="galerie-projet__entete">
+              <h2 class="detail__h2" id="titre-galerie">Galerie photos</h2>
+              <span class="galerie-projet__nombre"></span>
+            </div>
+            <div class="galerie"></div>
+          </section>
+
+          <h2 class="detail__h2">Ce que j'apprends</h2>
+          <p class="detail__texte">
+            Ce projet m'apprend à mener une équipe et à justifier chaque choix technique dans des dossiers validés par nos enseignants, qui jouent le rôle du client. Côté technique, il me fait progresser sur le routage d'une carte double face, la soudure CMS, la communication avec plusieurs capteurs sur un même bus et le test de chaque fonction avant fabrication.
+          </p>
+
+          <p class="encadre">Projet en cours&nbsp;: la carte est fabriquée et soudée. Le code est en cours d'écriture et la mécanique au stade de prototype. Viendront ensuite les vérifications finales&nbsp;: dimensions, masse, solidité et coût total.</p>
+          </div>
+
+        </div>
+
+        <nav class="detail__nav" aria-label="Navigation entre les projets">
+          <a href="../projets.html" class="btn btn--outline">← Tous les projets</a>
+          <a href="kart-helice.html" class="btn btn--accent">Projet suivant&nbsp;: Kart à hélice télécommandé →</a>
+        </nav>
+
+      </div>
+    </article>
+  </main>
+
+
+  <!-- ===================================================
+       PIED DE PAGE (compact, identique sur toutes les pages)
+       =================================================== -->
+  <footer class="footer">
+    <div class="conteneur footer__ligne">
+      <div class="footer__identite">
+        <span class="footer__logo">Martin <span>Maury</span></span>
+        <span class="footer__tagline">BUT GEII · parcours ESE · IUT de Bordeaux</span>
+      </div>
+      <nav class="footer__nav" aria-label="Navigation pied de page">
+          <a href="../index.html" class="footer__lien">Accueil</a>
+          <a href="../projets.html" class="footer__lien">Projets</a>
+          <a href="../competences.html" class="footer__lien">Compétences</a>
+          <a href="../index.html#contact" class="footer__lien">Contact</a>
+      </nav>
+      <div class="footer__icones">
+          <a href="mailto:martinmaury202@gmail.com" class="footer__icone" aria-label="Email" title="Email"><svg class="icone-trait" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+          <a href="tel:+33780066496" class="footer__icone" aria-label="Téléphone" title="Téléphone"><svg class="icone-trait" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3 4.5 1.8V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+          <a href="https://www.linkedin.com/in/martin-maury-9a10003b6/" class="footer__icone" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg class="icone-plein" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="https://github.com/nectalion" class="footer__icone" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg class="icone-github" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
+          <a href="../documents/cv-martin-maury.pdf" class="footer__icone" aria-label="Télécharger mon CV (PDF)" title="Télécharger mon CV (PDF)" download><svg class="icone-cv" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg></a>
+      </div>
+    </div>
+    <div class="conteneur">
+      <p class="footer__copyright">© MAURY Martin — Tous droits réservés</p>
+    </div>
+  </footer>
+
+</body>
+</html>
