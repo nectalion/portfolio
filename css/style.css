@@ -677,6 +677,9 @@ ul, ol { list-style: none; }
   max-width: 540px;
 }
 
+/* Recherche de stage : la phrase à repérer en premier */
+.hero__intro strong { color: var(--texte); font-weight: 600; }
+
 .hero__cta {
   display: flex;
   flex-wrap: wrap;
@@ -1513,7 +1516,7 @@ ul, ol { list-style: none; }
   margin-bottom: var(--esp-sm);
 }
 
-/* Chiffres clés dans une page projet : grille régulière (4 colonnes, 2 sur mobile) */
+/* Chiffres clés dans une page projet : grille régulière (4 colonnes, 2 quand la place manque) */
 .detail__contenu .chiffres {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1525,7 +1528,8 @@ ul, ol { list-style: none; }
 
 .detail__contenu .chiffre__valeur { font-size: 1.35rem; }
 
-@media (max-width: 700px) {
+/* Téléphone, ou fenêtre étroite où la fiche à droite prend déjà de la place */
+@media (max-width: 700px), (min-width: 901px) and (max-width: 1050px) {
   .detail__contenu .chiffres { grid-template-columns: repeat(2, 1fr); }
 }
 

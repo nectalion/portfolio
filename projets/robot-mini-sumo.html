@@ -4,24 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Robot mini-sumo — MAURY Martin</title>
-  <meta name="description" content="Un petit robot autonome qui trouve son adversaire et le pousse hors du ring. Martin MAURY, étudiant en BUT GEII, en est le chef de projet et a routé la carte." />
+  <meta name="description" content="Un petit robot autonome qui trouve son adversaire et le pousse hors du ring. Martin MAURY, étudiant en BUT GEII, en est le chef de projet et a routé et fabriqué la carte." />
   <meta name="author" content="MAURY Martin" />
-  <script src="../js/theme.js?v=2"></script> <!-- mode clair ou sombre : à charger avant les styles -->
+  <script src="../js/theme.js?v=3"></script> <!-- mode clair ou sombre : à charger avant les styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" />
-  <link rel="stylesheet" href="../css/style.css?v=2" />
+  <link rel="stylesheet" href="../css/style.css?v=3" />
   <link rel="icon" href="../images/site/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#212738" />
-  <script src="../js/menu.js?v=2" defer></script>
-  <script src="../js/galerie.js?v=2" defer></script>
+  <script src="../js/menu.js?v=3" defer></script>
+  <script src="../js/galerie.js?v=3" defer></script>
 
   <!-- Aperçu du lien sur LinkedIn et les messageries (Open Graph) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="Martin Maury — Portfolio" />
   <meta property="og:title" content="Robot mini-sumo — MAURY Martin" />
-  <meta property="og:description" content="Un petit robot autonome qui trouve son adversaire et le pousse hors du ring. Martin MAURY, étudiant en BUT GEII, en est le chef de projet et a routé la carte." />
+  <meta property="og:description" content="Un petit robot autonome qui trouve son adversaire et le pousse hors du ring. Martin MAURY, étudiant en BUT GEII, en est le chef de projet et a routé et fabriqué la carte." />
   <meta property="og:url" content="https://nectalion.github.io/portfolio/projets/robot-mini-sumo.html" />
   <meta property="og:image" content="https://nectalion.github.io/portfolio/images/site/apercu-robot-mini-sumo.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -92,7 +92,7 @@
             <div class="fiche__item"><span class="fiche__label">Statut</span><span class="statut">En cours</span></div>
             <div class="fiche__item"><span class="fiche__label">Année</span><span class="fiche__valeur">2e année de BUT</span></div>
             <div class="fiche__item"><span class="fiche__label">Équipe</span><span class="fiche__valeur">Équipe de 5</span></div>
-            <div class="fiche__item"><span class="fiche__label">Mon rôle</span><span class="fiche__valeur">Chef de projet, schéma et routage de la carte, soudure CMS</span></div>
+            <div class="fiche__item"><span class="fiche__label">Mon rôle</span><span class="fiche__valeur">Chef de projet, conception et fabrication de la carte, soudure CMS, code des capteurs</span></div>
             <div class="fiche__item"><span class="fiche__label">Résultat</span><span class="fiche__valeur">5&nbsp;essais sur&nbsp;5 réussis, puis carte fabriquée et soudée</span></div>
           </aside>
 
@@ -113,8 +113,9 @@
             <li>le <strong>schéma électrique</strong>, avec un camarade&nbsp;: le plan qui indique comment tous les composants sont reliés entre eux&nbsp;;</li>
             <li>le <strong>cœur de la carte</strong>&nbsp;: j'ai fait le bilan de toutes les connexions du microcontrôleur, le «&nbsp;cerveau&nbsp;» du robot (un ATmega328P), pour vérifier que nos choix étaient réalisables. 22 de ses 23 broches sont utilisées&nbsp;;</li>
             <li>le <strong>routage</strong>, seul&nbsp;: le dessin sous KiCad des pistes de cuivre qui relient les composants, sur les deux faces de la carte&nbsp;;</li>
-            <li>la <strong>soudure des composants CMS</strong>, des composants de quelques millimètres soudés directement à la surface de la carte&nbsp;;</li>
-            <li>une partie du <strong>code de test des moteurs</strong>.</li>
+            <li>la <strong>fabrication de la carte</strong> à l'IUT, puis la <strong>soudure des composants CMS</strong>, des composants de quelques millimètres soudés directement à la surface de la carte&nbsp;;</li>
+            <li>le <strong>code des capteurs</strong>, pour mesurer la distance de l'adversaire et repérer la ligne blanche, et une partie du <strong>code de test des moteurs</strong>&nbsp;;</li>
+            <li>la <strong>bibliothèque de code</strong> de l'équipe («&nbsp;sumoutile&nbsp;»), avec mes camarades&nbsp;: des fonctions prêtes à réutiliser pour les capteurs, les moteurs et le signal de départ.</li>
           </ul>
           <p class="detail__texte">
             J'ai aussi co-rédigé les dossiers de conception et de fabrication du robot.
@@ -148,7 +149,7 @@
 
           <h2 class="detail__h2">La carte électronique</h2>
           <p class="detail__texte">
-            Tous ces éléments sont reliés par une carte de 6&nbsp;×&nbsp;6,5&nbsp;cm, que j'ai routée. Pour les spécialistes&nbsp;: carte double face avec plan de masse, pistes de puissance de 0,8 à 2&nbsp;mm, composants CMS en boîtier 1206.
+            Tous ces éléments sont reliés par une carte de 6&nbsp;×&nbsp;6,5&nbsp;cm, que j'ai routée puis fabriquée à l'IUT. Pour les spécialistes&nbsp;: carte double face avec plan de masse, pistes de puissance de 0,8 à 2&nbsp;mm, composants CMS en boîtier 1206.
           </p>
           <dl class="chiffres">
             <div class="chiffre">

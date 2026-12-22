@@ -6,15 +6,15 @@
   <title>Kart à hélice télécommandé — MAURY Martin</title>
   <meta name="description" content="Un petit kart poussé par une hélice et piloté par une télécommande infrarouge. Martin MAURY, étudiant en BUT GEII, a conçu et testé la télécommande avec son équipe." />
   <meta name="author" content="MAURY Martin" />
-  <script src="../js/theme.js?v=2"></script> <!-- mode clair ou sombre : à charger avant les styles -->
+  <script src="../js/theme.js?v=3"></script> <!-- mode clair ou sombre : à charger avant les styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" />
-  <link rel="stylesheet" href="../css/style.css?v=2" />
+  <link rel="stylesheet" href="../css/style.css?v=3" />
   <link rel="icon" href="../images/site/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#212738" />
-  <script src="../js/menu.js?v=2" defer></script>
-  <script src="../js/galerie.js?v=2" defer></script>
+  <script src="../js/menu.js?v=3" defer></script>
+  <script src="../js/galerie.js?v=3" defer></script>
 
   <!-- Aperçu du lien sur LinkedIn et les messageries (Open Graph) -->
   <meta property="og:type" content="website" />
@@ -93,7 +93,7 @@
             <div class="fiche__item"><span class="fiche__label">Année</span><span class="fiche__valeur">1re année de BUT</span></div>
             <div class="fiche__item"><span class="fiche__label">Équipe</span><span class="fiche__valeur">Équipe de 6</span></div>
             <div class="fiche__item"><span class="fiche__label">Mon rôle</span><span class="fiche__valeur">Conception, fabrication et tests de la télécommande</span></div>
-            <div class="fiche__item"><span class="fiche__label">Résultat</span><span class="fiche__valeur">Télécommande fabriquée et testée, kart terminé</span></div>
+            <div class="fiche__item"><span class="fiche__label">Résultat</span><span class="fiche__valeur">Kart piloté jusqu'à 13&nbsp;m, pour 10&nbsp;m demandés</span></div>
           </aside>
 
           <div class="detail__contenu">
@@ -139,6 +139,32 @@
               <p class="bloc__texte">Une batterie de 7,4&nbsp;V et un régulateur (LM78L05) fournissent un 5&nbsp;V stable à l'électronique. Un interrupteur coupe l'ensemble.</p>
             </div>
           </div>
+
+          <h2 class="detail__h2">Les essais</h2>
+          <p class="detail__texte">
+            Le kart roule et obéit à la télécommande jusqu'à 13&nbsp;m, alors que le cahier des charges demandait 10&nbsp;m.
+          </p>
+          <p class="detail__texte">
+            Pour les vérifications, chaque équipe a contrôlé la carte de l'autre. Avec un camarade, j'ai donc testé celle du kart à l'oscilloscope, sur sept cas&nbsp;: avancer, tourner, klaxonner, perdre le signal… Les signaux (PWM) qui commandent le moteur et la direction respectent la tolérance de ±5&nbsp;%. Et si la télécommande s'éteint ou si le message vient d'une autre équipe, le moteur s'arrête, par sécurité.
+          </p>
+          <dl class="chiffres">
+            <div class="chiffre">
+              <dt class="chiffre__valeur">13&nbsp;m</dt>
+              <dd class="chiffre__label">Portée de la télécommande (10&nbsp;m demandés)</dd>
+            </div>
+            <div class="chiffre">
+              <dt class="chiffre__valeur">5&nbsp;h</dt>
+              <dd class="chiffre__label">Autonomie calculée de la télécommande (1&nbsp;h demandée)</dd>
+            </div>
+            <div class="chiffre">
+              <dt class="chiffre__valeur">44&nbsp;min</dt>
+              <dd class="chiffre__label">Autonomie calculée du kart à mi&#8209;puissance (15&nbsp;min demandées)</dd>
+            </div>
+            <div class="chiffre">
+              <dt class="chiffre__valeur">7 / 7</dt>
+              <dd class="chiffre__label">Cas de test conformes sur la carte du kart</dd>
+            </div>
+          </dl>
 
           <section class="galerie-projet" data-galerie="kart-helice" aria-labelledby="titre-galerie" hidden>
             <div class="galerie-projet__entete">
