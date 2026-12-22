@@ -1,6 +1,6 @@
 # Portfolio — MAURY Martin
 
-Site statique (HTML et CSS, avec deux petits scripts : le menu du téléphone et les photos),
+Site statique (HTML et CSS, avec trois petits scripts : mode sombre, menu du téléphone, photos),
 publié sur https://nectalion.github.io/portfolio/
 
 ## Organisation des fichiers
@@ -22,6 +22,7 @@ css/
   style.css                Feuille de styles unique (table des matières en tête du fichier)
 
 js/
+  theme.js                 Mode clair / mode sombre (bouton du menu)
   menu.js                  Referme le menu du téléphone après un clic
   galerie.js               Photos en plein écran et galeries automatiques des pages projet
 
@@ -78,6 +79,15 @@ la galerie affiche alors un message qui renvoie vers `apercu-local.cmd`.
 Cette section n'est pas automatique : déposer la photo dans `images/loisirs/`, puis copier
 un lien `<a class="mosaique__lien">` de `index.html` et y changer le nom du fichier (deux fois)
 et le texte `alt`. La légende en plein écran est `data-legende` ou, à défaut, le texte `alt`.
+
+## Mode clair et mode sombre
+
+À la première visite, le site suit le réglage de l'appareil. Le bouton du menu permet de
+changer, et le choix est gardé pour toutes les pages (`js/theme.js`).
+
+Les couleurs des deux modes sont au début de `css/style.css` (section 02). Pour un nouvel
+élément, utiliser les couleurs « par rôle » (`--fond`, `--carte`, `--texte`, `--bordure`,
+`--accent-texte`…) plutôt qu'un code couleur : il s'adaptera tout seul aux deux modes.
 
 ## Règles de nommage
 

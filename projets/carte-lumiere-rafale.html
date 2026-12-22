@@ -6,6 +6,7 @@
   <title>Carte lumière — Rafale miniature — MAURY Martin</title>
   <meta name="description" content="Les feux d'une maquette de Rafale : calcul, simulation, fabrication de la carte et mesure à l'oscilloscope. Projet de BUT GEII de Martin MAURY, en binôme." />
   <meta name="author" content="MAURY Martin" />
+  <script src="../js/theme.js"></script> <!-- mode clair ou sombre : à charger avant les styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" />
@@ -57,6 +58,14 @@
         <li><a href="../index.html#contact" class="nav-lien">Contact</a></li>
         <li><a href="../documents/cv-martin-maury.pdf" class="nav-cv" download>CV ↓</a></li>
       </ul>
+
+      <!-- Bouton mode clair / mode sombre (js/theme.js) -->
+      <button type="button" class="nav-theme" role="switch" aria-checked="false" aria-label="Mode sombre">
+        <span class="nav-theme__curseur">
+          <svg class="nav-theme__icone nav-theme__icone--clair" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          <svg class="nav-theme__icone nav-theme__icone--sombre" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        </span>
+      </button>
     </div>
   </nav>
 
