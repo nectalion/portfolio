@@ -6,15 +6,15 @@
   <title>Robot mini-sumo — Martin MAURY</title>
   <meta name="description" content="Un petit robot autonome qui trouve son adversaire et le pousse hors du ring. Martin MAURY, étudiant en BUT GEII, en est le chef de projet et a routé et fabriqué la carte." />
   <meta name="author" content="Martin MAURY" />
-  <script src="../js/theme.js?v=8"></script> <!-- mode clair ou sombre : à charger avant les styles -->
+  <script src="../js/theme.js?v=9"></script> <!-- mode clair ou sombre : à charger avant les styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" />
-  <link rel="stylesheet" href="../css/style.css?v=8" />
+  <link rel="stylesheet" href="../css/style.css?v=9" />
   <link rel="icon" href="../images/site/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#212738" />
-  <script src="../js/menu.js?v=8" defer></script>
-  <script src="../js/galerie.js?v=8" defer></script>
+  <script src="../js/menu.js?v=9" defer></script>
+  <script src="../js/galerie.js?v=9" defer></script>
 
   <!-- Aperçu du lien sur LinkedIn et les messageries (Open Graph) -->
   <meta property="og:type" content="website" />
@@ -92,7 +92,7 @@
             <div class="fiche__item"><span class="fiche__label">Statut</span><span class="statut">En cours</span></div>
             <div class="fiche__item"><span class="fiche__label">Année</span><span class="fiche__valeur">2e année de BUT</span></div>
             <div class="fiche__item"><span class="fiche__label">Équipe</span><span class="fiche__valeur">Équipe de 5</span></div>
-            <div class="fiche__item"><span class="fiche__label">Mon rôle</span><span class="fiche__valeur">Chef de projet, conception et fabrication de la carte, soudure CMS, code des capteurs</span></div>
+            <div class="fiche__item"><span class="fiche__label">Mon rôle</span><span class="fiche__valeur">Chef de projet, conception et fabrication de la carte, soudure CMS, stratégie de combat</span></div>
             <div class="fiche__item"><span class="fiche__label">Résultat</span><span class="fiche__valeur">5&nbsp;essais sur&nbsp;5 réussis, puis carte fabriquée et soudée</span></div>
           </aside>
 
@@ -114,8 +114,9 @@
             <li>le <strong>cœur de la carte</strong>&nbsp;: j'ai fait le bilan de toutes les connexions du microcontrôleur, le «&nbsp;cerveau&nbsp;» du robot (un ATmega328P, choisi en équipe parmi quatre modèles), pour vérifier que nos choix étaient réalisables. 22 de ses 23 broches sont utilisées&nbsp;;</li>
             <li>le <strong>routage</strong>, seul&nbsp;: le dessin sous KiCad des pistes de cuivre qui relient les composants, sur les deux faces de la carte&nbsp;;</li>
             <li>la <strong>fabrication de la carte</strong> à l'IUT, puis la <strong>soudure des composants CMS</strong>, des composants de quelques millimètres soudés directement à la surface de la carte&nbsp;;</li>
-            <li>le <strong>code des capteurs</strong>, pour mesurer la distance de l'adversaire et repérer la ligne blanche, et une partie du <strong>code de test des moteurs</strong>&nbsp;;</li>
-            <li>la <strong>bibliothèque de code</strong> de l'équipe («&nbsp;sumoutile&nbsp;»), avec mes camarades&nbsp;: des fonctions prêtes à réutiliser pour les capteurs, les moteurs et le signal de départ.</li>
+            <li>la <strong>stratégie de combat</strong>&nbsp;: les règles qui disent au robot quoi faire selon ce que voient ses capteurs&nbsp;;</li>
+            <li>la <strong>bibliothèque de code</strong> de l'équipe («&nbsp;sumoutile&nbsp;»), avec mes camarades&nbsp;: des fonctions prêtes à réutiliser pour les capteurs, les moteurs et le signal de départ&nbsp;;</li>
+            <li>une partie du <strong>code de test des moteurs</strong>.</li>
           </ul>
           <p class="detail__texte">
             J'ai aussi co-rédigé les dossiers de conception et de fabrication du robot.
@@ -188,6 +189,54 @@
             Nous avons aussi prévu comment vérifier chacune des 36&nbsp;exigences du cahier des charges. À la fin de la conception, 30 étaient déjà conformes. Les six autres, comme la masse ou la solidité, se vérifient sur le robot terminé.
           </p>
 
+          <h2 class="detail__h2" id="programme">Le programme</h2>
+          <p class="detail__texte">
+            Pendant le combat, le robot répète sans arrêt la même boucle&nbsp;: lire ses capteurs, puis appliquer la première règle qui correspond. Ces règles, classées de la plus urgente à la moins urgente, forment la stratégie de combat que j'ai écrite&nbsp;:
+          </p>
+          <ol class="regles">
+            <li class="regle">
+              <span class="regle__cas">La batterie est trop faible</span>
+              <span class="regle__action">Il coupe ses moteurs, pour la protéger.</span>
+            </li>
+            <li class="regle">
+              <span class="regle__cas">Il voit la ligne blanche</span>
+              <span class="regle__action">Il s'en éloigne&nbsp;: il recule et tourne, ou avance si la ligne est derrière lui.</span>
+            </li>
+            <li class="regle">
+              <span class="regle__cas">Il voit l'adversaire</span>
+              <span class="regle__action">Il fonce s'il est devant. S'il est sur le côté, il se tourne d'abord vers lui.</span>
+            </li>
+            <li class="regle">
+              <span class="regle__cas">Il ne voit rien</span>
+              <span class="regle__action">Il avance, puis fait un tour sur lui-même pour chercher l'adversaire.</span>
+            </li>
+          </ol>
+          <p class="detail__texte">
+            Pour agir, le programme s'appuie sur la bibliothèque «&nbsp;sumoutile&nbsp;». Dans cet extrait, chaque moteur reçoit un sens, avant ou arrière, et une vitesse, de 0 (arrêt) à 255 (pleine puissance).
+          </p>
+          <figure class="code">
+            <figcaption class="code__titre">Extrait de la première version de sumoutile&nbsp;: commander les moteurs, en C++</figcaption>
+            <pre class="code__bloc" tabindex="0" role="region" aria-label="Code de commande des moteurs"><code>void <b>CommanderMoteur</b>(uint8_t pinPhase, uint8_t pinEnable,
+                     uint8_t vitesse, bool SENS_MOTEUR) {
+  digitalWrite(pinPhase, SENS_MOTEUR);
+  analogWrite(pinEnable, constrain(abs(vitesse), 0, 255));
+}
+
+void <b>MoteurDroit</b>(uint8_t vitesse, bool SENS_MOTEUR) {
+  CommanderMoteur(MOTD_SENS, MOTD_PWM, vitesse, SENS_MOTEUR);
+}
+
+void <b>MoteurGauche</b>(uint8_t vitesse, bool SENS_MOTEUR) {
+  CommanderMoteur(MOTG_SENS, MOTG_PWM, vitesse, SENS_MOTEUR);
+}</code></pre>
+          </figure>
+          <p class="detail__texte">
+            Pour les spécialistes&nbsp;: le pont en H (DRV8835) est piloté en mode PHASE/ENABLE, et la vitesse est réglée par un signal PWM.
+          </p>
+          <p class="detail__texte">
+            Nous avons rédigé tout le fonctionnement du programme. Une IA (Claude) nous a ensuite aidés, notamment à remplacer les pauses (<code>delay</code>) par des minuteries (<code>millis</code>) et à intégrer la réception infrarouge écrite par un camarade. Grâce aux minuteries, le robot continue de surveiller ses capteurs pendant une manœuvre, au lieu d'attendre qu'elle soit finie.
+          </p>
+
           <section class="galerie-projet" data-galerie="robot-mini-sumo" aria-labelledby="titre-galerie" hidden>
             <div class="galerie-projet__entete">
               <h2 class="detail__h2" id="titre-galerie">Galerie photos</h2>
@@ -201,7 +250,7 @@
             Ce projet m'apprend à mener une équipe et à justifier chaque choix technique dans des dossiers validés par nos enseignants, qui jouent le rôle du client. Côté technique, il me fait progresser sur le routage d'une carte double face, la soudure CMS, la communication avec plusieurs capteurs sur un même bus et le test de chaque fonction avant fabrication.
           </p>
 
-          <p class="encadre">Projet en cours&nbsp;: la carte est fabriquée et soudée. Le code est en cours d'écriture et la mécanique au stade de prototype. Viendront ensuite les vérifications finales&nbsp;: dimensions, masse, solidité et coût total.</p>
+          <p class="encadre">Projet en cours&nbsp;: la carte est fabriquée et soudée. Le programme est bien avancé, mais pas encore définitif, et la mécanique est au stade de prototype. Viendront ensuite les vérifications finales&nbsp;: dimensions, masse, solidité et coût total.</p>
           </div>
 
         </div>

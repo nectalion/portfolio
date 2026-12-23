@@ -93,7 +93,8 @@ ligne par apprentissage critique (AC). Dans `competences.html`, chercher le code
 (par exemple `AC23.02`). Dans sa ligne :
 
 - **Lien vers un projet** : copier un lien `<a class="preuve-lien">`. La fin de l'adresse
-  (`#mon-role`, `#fonctionnement`, `#essais`, `#bilan`) mène à la bonne partie de la page projet.
+  (`#mon-role`, `#fonctionnement`, `#essais`, `#bilan`, et `#programme` pour le robot) mène à la
+  bonne partie de la page projet.
 - **Image** : la déposer dans `images/preuves/`, puis copier un lien `<a class="preuve-image">`
   et y changer le nom du fichier (deux fois), sa taille (`width` et `height`), sa description
   (`alt`, affichée sous l'image en plein écran) et sa légende courte. Deux images par ligne au
@@ -106,6 +107,13 @@ Chaque compétence se termine par un bloc `<section class="autoeval">` en trois 
 je sais faire seul, ce qui reste difficile, pour progresser. Changer directement
 le texte dans `competences.html`. Pour ajouter une ligne à une liste, copier un `<li>…</li>`.
 À relire après chaque projet et après le stage, pour suivre les progrès.
+
+## Modifier l'extrait de code du robot
+
+L'extrait est dans `projets/robot-mini-sumo.html`, partie `id="programme"`, entre `<code>` et
+`</code>`. À cet endroit, écrire `&lt;` au lieu de `<`, `&gt;` au lieu de `>` et `&amp;` au lieu
+de `&`, et couper les lignes de plus de 65 caractères. Ne montrer que du code écrit soi-même ou
+avec l'équipe, sans aucun nom de camarade.
 
 ## Mode clair et mode sombre
 

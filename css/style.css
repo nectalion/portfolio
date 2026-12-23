@@ -79,7 +79,8 @@
   --survol-texte  : var(--blanc);
 
   /* Typographie */
-  --police : 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --police      : 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --police-code : ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
 
   /* Espacements */
   --esp-xs : 0.5rem;   /*  8px */
@@ -1661,6 +1662,88 @@ ul, ol { list-style: none; }
   line-height: 1.6;
   color: var(--texte-75);
 }
+
+/* Règles du programme, de la plus urgente à la moins urgente.
+   Étroit : l'action est sous la situation. Large (container) : elle est à côté. */
+.regles {
+  counter-reset: regle;
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: var(--esp-md);
+}
+
+.regle {
+  counter-increment: regle;
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+  gap: 0.15rem 0.75rem;
+  align-items: baseline;
+  border: 1px solid var(--bordure);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--rayon);
+  padding: 0.75rem 1rem;
+}
+
+.regle::before {
+  content: counter(regle);
+  font-weight: 800;
+  color: var(--accent-texte);
+}
+
+.regle__cas {
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--texte);
+}
+
+.regle__action {
+  grid-column: 2;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--texte-75);
+}
+
+@container (min-width: 600px) {
+  .regle { grid-template-columns: 1.25rem 13.5rem 1fr; }
+
+  .regle__action { grid-column: auto; }
+}
+
+/* Extrait de code : il défile dans son cadre quand l'écran est trop étroit */
+.code {
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  margin-bottom: var(--esp-sm);
+}
+
+.code__titre {
+  padding: 0.6rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--texte-70);
+  background-color: var(--voile);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.code__bloc {
+  overflow-x: auto;
+  padding: 1rem;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--texte);
+}
+
+.code__bloc:focus-visible { outline-offset: -3px; }   /* contour du clavier visible malgré le cadre */
+
+.code__bloc b { color: var(--accent-texte); }         /* le nom de chaque fonction ressort */
+
+.code__bloc,
+.code__bloc code,
+.detail__texte code { font-family: var(--police-code); }
+
+.detail__texte code { font-size: 0.9em; }
 
 /* Galerie de photos supplémentaires (cliquables) */
 .galerie {
