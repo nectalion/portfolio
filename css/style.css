@@ -1961,6 +1961,8 @@ ul, ol { list-style: none; }
   color: var(--texte-75);
 }
 
+.acquis__texte + .acquis__texte { margin-top: 0.7rem; }   /* un projet, puis un TP */
+
 /* Preuves : liens vers le bon endroit d'une page projet */
 .acquis__liens {
   display: flex;
@@ -2036,14 +2038,9 @@ ul, ol { list-style: none; }
 /* --- Mes outils : une carte par outil, avec à quoi il m'a servi --- */
 .outils-grille {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(4, 1fr);   /* huit outils : quatre logiciels, puis la soudure et les appareils de mesure */
   gap: 1rem;
 }
-
-/* Sept outils : quatre pour concevoir et fabriquer, puis trois pour mesurer */
-.outil-carte { grid-column: span 3; }
-
-.outil-carte:nth-child(n + 5) { grid-column: span 4; }
 
 .outil-carte {
   display: flex;
@@ -2333,11 +2330,6 @@ ul, ol { list-style: none; }
   }
 
   .outils-grille { grid-template-columns: repeat(2, 1fr); }
-
-  .outil-carte,
-  .outil-carte:nth-child(n + 5) { grid-column: auto; }
-
-  .outil-carte:last-child { grid-column: 1 / -1; }
 }
 
 
@@ -2576,7 +2568,7 @@ ul, ol { list-style: none; }
 
   .sommaire__lien { gap: 0.45rem; padding: 0.7rem 0.5rem; }
 
-  .outils-grille { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .outils-grille { grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); }   /* une ou deux colonnes, jamais trois */
 
   .competence { padding: 1.25rem; }
 

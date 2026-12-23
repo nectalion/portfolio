@@ -6,15 +6,15 @@
   <title>Compétences — Martin MAURY</title>
   <meta name="description" content="Compétences de Martin MAURY, étudiant en BUT GEII parcours ESE : concevoir, vérifier, maintenir et implanter des systèmes électroniques, selon le référentiel national. Des preuves tirées de ses projets : soudure CMS, KiCad, Proteus, mesures, ATmega328P." />
   <meta name="author" content="Martin MAURY" />
-  <script src="js/theme.js?v=7"></script> <!-- mode clair ou sombre : à charger avant les styles -->
+  <script src="js/theme.js?v=8"></script> <!-- mode clair ou sombre : à charger avant les styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" />
-  <link rel="stylesheet" href="css/style.css?v=7" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
   <link rel="icon" href="images/site/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#212738" />
-  <script src="js/menu.js?v=7" defer></script>
-  <script src="js/galerie.js?v=7" defer></script>
+  <script src="js/menu.js?v=8" defer></script>
+  <script src="js/galerie.js?v=8" defer></script>
 
   <!-- Aperçu du lien sur LinkedIn et les messageries (Open Graph) -->
   <meta property="og:type" content="website" />
@@ -313,27 +313,35 @@
               <p class="acquis__officiel"><span class="acquis__code">AC23.02</span> Exécuter une opération de maintenance (corrective, préventive, améliorative)</p>
               <div class="acquis__fait">
                 <p class="acquis__texte">Maintenance corrective&nbsp;: au chargement du programme du kart, la fonction qui crée les signaux de commande PWM (analogWrite) ne marchait pas. Nous l'avons remplacée par la bonne (pwmWrite), puis nous avons mesuré les signaux à l'oscilloscope&nbsp;: tous conformes, à ±5&nbsp;% près.</p>
+                <p class="acquis__texte">En TP, avec mon binôme, j'ai aussi réparé un additionneur simulé sous MATLAB Simulink (un circuit qui additionne deux nombres de 0 à 3)&nbsp;: une fois la porte logique en panne remplacée, ses 16&nbsp;résultats sont redevenus justes.</p>
                 <p class="acquis__liens"><a href="projets/kart-helice.html#essais" class="preuve-lien">Kart à hélice</a></p>
+              </div>
+              <div class="acquis__images">
+                <a href="images/preuves/tp-maintenance-avant-apres.png" class="preuve-image"><img src="images/preuves/tp-maintenance-avant-apres.png" alt="Simulation de l'additionneur (TP de maintenance)&nbsp;: avec la panne, puis après réparation. La ligne bleue est le résultat de A&nbsp;+&nbsp;B" width="1257" height="1533" loading="lazy" /> <span class="preuve-image__legende">TP&nbsp;: l'additionneur avant et après réparation</span></a>
               </div>
             </li>
             <li class="acquis__ligne">
               <p class="acquis__officiel"><span class="acquis__code">AC23.03</span> Diagnostiquer un dysfonctionnement dans un système</p>
               <div class="acquis__fait">
                 <p class="acquis__texte">Les trois capteurs laser du robot avaient la même adresse sur leur liaison I2C, comme trois maisons avec le même numéro&nbsp;: impossible de leur parler séparément. Nous les allumons donc un par un au démarrage, pour donner à chacun une adresse différente.</p>
+                <p class="acquis__texte">En TP, l'additionneur répondait 4 pour 0&nbsp;+&nbsp;0. En comparant ses résultats à ceux du circuit sans panne, puis en cherchant bloc par bloc, nous avons isolé en quelques tests la porte NAND en panne, parmi&nbsp;26.</p>
                 <p class="acquis__liens"><a href="projets/robot-mini-sumo.html#essais" class="preuve-lien">Robot mini-sumo</a></p>
               </div>
               <div class="acquis__images">
                 <a href="images/preuves/robot-capteurs-laser.jpg" class="preuve-image"><img src="images/preuves/robot-capteurs-laser.jpg" alt="L'avant du robot&nbsp;: la pelle et les trois capteurs laser" width="1080" height="810" loading="lazy" /> <span class="preuve-image__legende">Les trois capteurs laser</span></a>
+                <a href="images/preuves/tp-maintenance-recherche.png" class="preuve-image"><img src="images/preuves/tp-maintenance-recherche.png" alt="TP de maintenance&nbsp;: la recherche de la panne, bloc par bloc, jusqu'à la porte NAND111" width="1344" height="940" loading="lazy" /> <span class="preuve-image__legende">TP&nbsp;: la panne cherchée bloc par bloc</span></a>
               </div>
             </li>
             <li class="acquis__ligne">
               <p class="acquis__officiel"><span class="acquis__code">AC23.04</span> Identifier la cause racine du dysfonctionnement</p>
               <div class="acquis__fait">
-                <p class="acquis__texte">Des trous de fixation étaient mal placés sur la carte du kart, et trop larges sur celle du thermomètre. Nous sommes remontés à la cause&nbsp;: un perçage à la main dans le premier cas, un foret au diamètre non vérifié dans le second. Solution proposée&nbsp;: contrôler l'outil et percer à la machine. J'ai aussi fait un TP de maintenance consacré à la recherche de la cause d'une panne.</p>
+                <p class="acquis__texte">Des trous de fixation étaient mal placés sur la carte du kart, et trop larges sur celle du thermomètre. Nous sommes remontés à la cause&nbsp;: un perçage à la main dans le premier cas, un foret au diamètre non vérifié dans le second. Solution proposée&nbsp;: contrôler l'outil et percer à la machine.</p>
+                <p class="acquis__texte">En TP, la panne de l'additionneur venait d'une porte NAND dont la sortie restait bloquée à&nbsp;0&nbsp;: 12&nbsp;résultats sur&nbsp;16 étaient faux.</p>
                 <p class="acquis__liens"><a href="projets/kart-helice.html#essais" class="preuve-lien">Kart à hélice</a> <a href="projets/thermometre-bain-bebe.html#essais" class="preuve-lien">Thermomètre</a></p>
               </div>
               <div class="acquis__images">
                 <a href="images/preuves/thermometre-carte-fabriquee.jpg" class="preuve-image"><img src="images/preuves/thermometre-carte-fabriquee.jpg" alt="La carte du thermomètre, avec ses trous de fixation dans les coins" width="691" height="452" loading="lazy" /> <span class="preuve-image__legende">Les trous de fixation</span></a>
+                <a href="images/preuves/tp-maintenance-porte-en-panne.png" class="preuve-image"><img src="images/preuves/tp-maintenance-porte-en-panne.png" alt="TP de maintenance&nbsp;: la porte NAND111, bloquée à&nbsp;0, fausse les résultats du bloc" width="1344" height="940" loading="lazy" /> <span class="preuve-image__legende">TP&nbsp;: la porte en panne, bloquée à 0</span></a>
               </div>
             </li>
           </ul>
@@ -428,7 +436,7 @@
       <div class="conteneur">
         <div class="section__entete">
           <h2 class="titre-section" id="titre-outils">Mes outils</h2>
-          <p class="section__note">Utilisés dans mes projets</p>
+          <p class="section__note">Utilisés dans mes projets et en TP</p>
         </div>
         <div class="outils-grille">
           <article class="outil-carte">
@@ -440,6 +448,11 @@
             <h3 class="outil-carte__nom">Proteus</h3>
             <p class="outil-carte__role">Logiciel de conception et de simulation&nbsp;: schéma (ISIS), routage (ARES), et test du circuit sur ordinateur avant de le fabriquer.</p>
             <p class="outil-carte__usage"><a href="projets/kart-helice.html">Kart</a>, <a href="projets/thermometre-bain-bebe.html">thermomètre</a>, <a href="projets/carte-lumiere-rafale.html">Rafale</a><span class="outil-carte__comp">Concevoir · Vérifier · Implanter</span></p>
+          </article>
+          <article class="outil-carte">
+            <h3 class="outil-carte__nom">MATLAB</h3>
+            <p class="outil-carte__role">Logiciel de calcul et de simulation (Simulink)&nbsp;: faire fonctionner un circuit sur ordinateur et comparer ses résultats pour trouver une panne.</p>
+            <p class="outil-carte__usage"><a href="#maintenir">TP de maintenance</a><span class="outil-carte__comp">Maintenir</span></p>
           </article>
           <article class="outil-carte">
             <h3 class="outil-carte__nom">Arduino</h3>
@@ -485,7 +498,7 @@
           </div>
           <div class="et-aussi__groupe">
             <h3 class="et-aussi__titre">Logiciels et langages</h3>
-            <p class="et-aussi__pastilles"><span class="pastille">LTspice</span><span class="pastille">MATLAB</span><span class="pastille">Python</span><span class="pastille">Suite Office</span></p>
+            <p class="et-aussi__pastilles"><span class="pastille">LTspice</span><span class="pastille">Python</span><span class="pastille">Suite Office</span></p>
           </div>
           <div class="et-aussi__groupe">
             <h3 class="et-aussi__titre">Bases vues en cours</h3>
