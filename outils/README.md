@@ -100,6 +100,13 @@ ligne par apprentissage critique (AC). Dans `competences.html`, chercher le code
   maximum. S'il n'y en a aucune dans la ligne, les mettre dans un bloc `<div class="acquis__images">`.
 - **Vie privée** : aucun nom de camarade ou d'enseignant sur les images tirées des dossiers.
 
+## Modifier l'auto-évaluation
+
+Chaque compétence se termine par un bloc `<section class="autoeval">` en trois parties : ce que
+je sais faire seul, ce qui reste difficile, pour progresser. Changer directement
+le texte dans `competences.html`. Pour ajouter une ligne à une liste, copier un `<li>…</li>`.
+À relire après chaque projet et après le stage, pour suivre les progrès.
+
 ## Mode clair et mode sombre
 
 À la première visite, le site suit le réglage de l'appareil. Le bouton du menu permet de

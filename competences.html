@@ -6,15 +6,15 @@
   <title>Compétences — Martin MAURY</title>
   <meta name="description" content="Compétences de Martin MAURY, étudiant en BUT GEII parcours ESE : concevoir, vérifier, maintenir et implanter des systèmes électroniques, selon le référentiel national. Des preuves tirées de ses projets : soudure CMS, KiCad, Proteus, mesures, ATmega328P." />
   <meta name="author" content="Martin MAURY" />
-  <script src="js/theme.js?v=6"></script> <!-- mode clair ou sombre : à charger avant les styles -->
+  <script src="js/theme.js?v=7"></script> <!-- mode clair ou sombre : à charger avant les styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" />
-  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="stylesheet" href="css/style.css?v=7" />
   <link rel="icon" href="images/site/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#212738" />
-  <script src="js/menu.js?v=6" defer></script>
-  <script src="js/galerie.js?v=6" defer></script>
+  <script src="js/menu.js?v=7" defer></script>
+  <script src="js/galerie.js?v=7" defer></script>
 
   <!-- Aperçu du lien sur LinkedIn et les messageries (Open Graph) -->
   <meta property="og:type" content="website" />
@@ -78,7 +78,7 @@
           Le <a href="https://www.francecompetences.fr/recherche/rncp/41579/" class="lien-texte" target="_blank" rel="noopener">référentiel national</a>
           du BUT GEII, parcours Électronique et Systèmes Embarqués, fixe quatre compétences. Chacune est détaillée en
           «&nbsp;apprentissages critiques&nbsp;» (AC). Pour chaque AC, voici ce que j'ai fait et les preuves&nbsp;:
-          un clic sur un projet ou une image les ouvre.
+          un clic sur un projet ou une image les ouvre. Chaque compétence se termine par mon auto-évaluation.
         </p>
 
         <nav class="sommaire" id="sommaire" aria-label="Les quatre compétences">
@@ -91,7 +91,8 @@
     </header>
 
     <!-- ================= LES QUATRE COMPÉTENCES DU BUT GEII =================
-         Une carte par compétence, une ligne par apprentissage critique (AC).
+         Une carte par compétence, une ligne par apprentissage critique (AC),
+         puis mon auto-évaluation (class="autoeval").
          Codes et intitulés : programme national du BUT GEII, parcours ESE.
          Dans chaque ligne : ce que j'ai fait, les liens vers les projets
          (class="preuve-lien") et les images cliquables (class="preuve-image").
@@ -169,6 +170,28 @@
               </div>
             </li>
           </ul>
+          <section class="autoeval" aria-labelledby="autoeval-concevoir">
+            <h3 class="autoeval__titre" id="autoeval-concevoir">Mon auto-évaluation</h3>
+            <div class="autoeval__grille">
+              <div>
+                <h4 class="autoeval__question">Ce que je sais faire seul</h4>
+                <ul class="detail__liste autoeval__liste">
+                  <li>Choisir les composants en lisant leur documentation technique</li>
+                  <li>Dessiner le schéma, sous KiCad ou Proteus</li>
+                  <li>Tracer les pistes de cuivre, même sur une carte à deux faces</li>
+                  <li>Rédiger le dossier de fabrication</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="autoeval__question">Ce qui reste difficile</h4>
+                <p class="autoeval__texte">Justifier mes choix par écrit&nbsp;: expliquer chaque décision dans un dossier clair et complet.</p>
+              </div>
+              <div>
+                <h4 class="autoeval__question">Pour progresser</h4>
+                <p class="autoeval__texte">Noter la raison de chaque choix au moment où je le fais, sans attendre la rédaction du dossier.</p>
+              </div>
+            </div>
+          </section>
           <p class="competence__retour"><a href="#sommaire">↑ Revenir au sommaire</a></p>
         </article>
 
@@ -240,6 +263,28 @@
               </div>
             </li>
           </ul>
+          <section class="autoeval" aria-labelledby="autoeval-verifier">
+            <h3 class="autoeval__titre" id="autoeval-verifier">Mon auto-évaluation</h3>
+            <div class="autoeval__grille">
+              <div>
+                <h4 class="autoeval__question">Ce que je sais faire seul</h4>
+                <ul class="detail__liste autoeval__liste">
+                  <li>Simuler un circuit sous Proteus avant de le fabriquer</li>
+                  <li>Régler un oscilloscope et lire une durée ou une période</li>
+                  <li>Mesurer au multimètre, puis en déduire un courant ou une autonomie</li>
+                  <li>Préparer les essais&nbsp;: la procédure et le résultat attendu</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="autoeval__question">Ce qui reste difficile</h4>
+                <p class="autoeval__texte">Rédiger le bilan des essais&nbsp;: présenter clairement les mesures, les tolérances et la conclusion.</p>
+              </div>
+              <div>
+                <h4 class="autoeval__question">Pour progresser</h4>
+                <p class="autoeval__texte">Préparer le tableau des résultats avant les essais, puis le remplir au fil des mesures. Je m'y exercerai lors du contrôle final du robot.</p>
+              </div>
+            </div>
+          </section>
           <p class="competence__retour"><a href="#sommaire">↑ Revenir au sommaire</a></p>
         </article>
 
@@ -284,7 +329,7 @@
             <li class="acquis__ligne">
               <p class="acquis__officiel"><span class="acquis__code">AC23.04</span> Identifier la cause racine du dysfonctionnement</p>
               <div class="acquis__fait">
-                <p class="acquis__texte">Des trous de fixation étaient mal placés sur la carte du kart, et trop larges sur celle du thermomètre. Nous sommes remontés à la cause&nbsp;: un perçage à la main dans le premier cas, un foret au diamètre non vérifié dans le second. Solution proposée&nbsp;: contrôler l'outil et percer à la machine.</p>
+                <p class="acquis__texte">Des trous de fixation étaient mal placés sur la carte du kart, et trop larges sur celle du thermomètre. Nous sommes remontés à la cause&nbsp;: un perçage à la main dans le premier cas, un foret au diamètre non vérifié dans le second. Solution proposée&nbsp;: contrôler l'outil et percer à la machine. J'ai aussi fait un TP de maintenance consacré à la recherche de la cause d'une panne.</p>
                 <p class="acquis__liens"><a href="projets/kart-helice.html#essais" class="preuve-lien">Kart à hélice</a> <a href="projets/thermometre-bain-bebe.html#essais" class="preuve-lien">Thermomètre</a></p>
               </div>
               <div class="acquis__images">
@@ -292,6 +337,26 @@
               </div>
             </li>
           </ul>
+          <section class="autoeval" aria-labelledby="autoeval-maintenir">
+            <h3 class="autoeval__titre" id="autoeval-maintenir">Mon auto-évaluation</h3>
+            <div class="autoeval__grille">
+              <div>
+                <h4 class="autoeval__question">Ce que je sais faire seul</h4>
+                <ul class="detail__liste autoeval__liste">
+                  <li>Contrôler un système point par point, en suivant une procédure</li>
+                  <li>Remonter à la cause d'une panne</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="autoeval__question">Ce qui reste difficile</h4>
+                <p class="autoeval__texte">Je n'ai pas encore assez d'expérience pour le dire&nbsp;: le référentiel n'aborde cette compétence qu'à partir de la 2e&nbsp;année.</p>
+              </div>
+              <div>
+                <h4 class="autoeval__question">Pour progresser</h4>
+                <p class="autoeval__texte">M'exercer sur d'autres pannes&nbsp;: d'abord sur le robot, puis en stage, sur des équipements en service.</p>
+              </div>
+            </div>
+          </section>
           <p class="competence__retour"><a href="#sommaire">↑ Revenir au sommaire</a></p>
         </article>
 
@@ -328,6 +393,30 @@
               </div>
             </li>
           </ul>
+          <section class="autoeval" aria-labelledby="autoeval-implanter">
+            <h3 class="autoeval__titre" id="autoeval-implanter">Mon auto-évaluation</h3>
+            <div class="autoeval__grille">
+              <div>
+                <h4 class="autoeval__question">Ce que je sais faire seul</h4>
+                <ul class="detail__liste autoeval__liste">
+                  <li>Fabriquer un circuit imprimé, du dessin des pistes au perçage</li>
+                  <li>Souder des composants à pattes et des CMS</li>
+                  <li>Programmer la lecture de capteurs en C++, sous Arduino</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="autoeval__question">Ce qui reste difficile</h4>
+                <ul class="detail__liste autoeval__liste">
+                  <li>Souder les CMS&nbsp;: je sais le faire, mais ces composants de quelques millimètres se déplacent facilement.</li>
+                  <li>Réunir toutes les fonctions du robot (capteurs, moteurs, stratégie) dans un seul programme.</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="autoeval__question">Pour progresser</h4>
+                <p class="autoeval__texte">Terminer le programme du robot avec mon équipe, et continuer à souder des CMS pour gagner en précision.</p>
+              </div>
+            </div>
+          </section>
           <p class="competence__retour"><a href="#sommaire">↑ Revenir au sommaire</a></p>
         </article>
 

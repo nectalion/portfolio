@@ -1815,6 +1815,49 @@ ul, ol { list-style: none; }
 
 .competence + .competence { margin-top: 2rem; }
 
+/* Auto-évaluation : mon avis sur la compétence, à la fin de sa carte.
+   Les puces viennent de .detail__liste. */
+.autoeval {
+  margin-top: 1.75rem;
+  padding: 1.25rem 1.5rem 1.4rem;
+  background-color: var(--voile);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--rayon);
+}
+
+.autoeval__titre {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--texte);
+}
+
+.autoeval__grille {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 1.75rem;
+  margin-top: 0.8rem;
+}
+
+.autoeval__question {
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--accent-texte);
+}
+
+.autoeval__texte,
+.autoeval__liste li {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--texte-75);
+}
+
+.autoeval__liste { margin-bottom: 0; }
+
+.autoeval__liste li::before { top: 0.6em; }
+
 /* Lien pour remonter au choix des compétences : seulement sur tablette et
    téléphone, où la page devient très longue */
 .competence__retour { display: none; }
@@ -2536,4 +2579,8 @@ ul, ol { list-style: none; }
   .outils-grille { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 
   .competence { padding: 1.25rem; }
+
+  .autoeval { padding: 1.1rem 1.15rem 1.2rem; }
+
+  .autoeval__grille { grid-template-columns: 1fr; gap: 1.1rem; }
 }
