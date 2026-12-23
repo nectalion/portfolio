@@ -344,6 +344,10 @@ ul, ol { list-style: none; }
   animation: pulser 1.6s ease-in-out infinite;
 }
 
+/* Posée sur une photo : fond bleu nuit, visible quelle que soit l'image */
+.vignette__image .statut,
+.carte__image-zone .statut { background-color: var(--sombre); }
+
 
 /* ============================================================
    05. NAVIGATION PRINCIPALE
@@ -1232,6 +1236,9 @@ ul, ol { list-style: none; }
   cursor: default;
 }
 
+/* Vidéo : la plus grande possible sans dépasser l'écran. --rapport = largeur / hauteur (js/galerie.js) */
+.galerie-boite__video { width: min(100%, 960px, (100vh - 9rem) * var(--rapport, 1.333)); }
+
 .galerie-boite__legende {
   max-width: 60ch;
   font-size: 0.9rem;
@@ -1692,14 +1699,34 @@ ul, ol { list-style: none; }
   white-space: nowrap;
 }
 
-.galerie__lien img {
+.galerie__lien img,
+.galerie__lien video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform var(--t-lente);
 }
 
-.galerie__lien:hover img { transform: scale(1.05); }
+.galerie__lien:hover img,
+.galerie__lien:hover video { transform: scale(1.05); }
+
+/* Vidéo : bouton de lecture posé au centre de la vignette */
+.galerie__lien--video { position: relative; cursor: pointer; }
+
+.galerie__lien--video::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 56px;
+  height: 56px;
+  margin: auto;
+  border: 2px solid var(--blanc);
+  border-radius: 50%;
+  background: rgba(33, 39, 56, 0.8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 30px no-repeat;
+  transition: background-color var(--t-lente);
+}
+
+.galerie__lien--video:hover::after { background-color: var(--accent); }
 
 .galerie__item figcaption {
   font-size: 0.82rem;
@@ -2358,6 +2385,7 @@ ul, ol { list-style: none; }
   /* ---- Visionneuse ---- */
   .galerie-boite { padding: 4rem var(--esp-xs) 5rem; }
   .galerie-boite__image { max-height: calc(100vh - 12rem); }
+  .galerie-boite__video { width: min(100%, (100vh - 12rem) * var(--rapport, 1.333)); }
   .galerie-boite__precedent,
   .galerie-boite__suivant { top: auto; bottom: 1rem; transform: none; }
 

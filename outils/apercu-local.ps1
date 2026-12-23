@@ -9,6 +9,7 @@ $types = @{
   '.html' = 'text/html; charset=utf-8'; '.css' = 'text/css; charset=utf-8'; '.js' = 'text/javascript; charset=utf-8'
   '.jpg' = 'image/jpeg'; '.jpeg' = 'image/jpeg'; '.png' = 'image/png'; '.webp' = 'image/webp'
   '.gif' = 'image/gif'; '.avif' = 'image/avif'; '.svg' = 'image/svg+xml'; '.pdf' = 'application/pdf'
+  '.mp4' = 'video/mp4'; '.webm' = 'video/webm'
 }
 
 # Premier port libre entre 8080 et 8099
@@ -23,7 +24,7 @@ if (-not $serveur) { Write-Host "Aucun port libre entre 8080 et 8099." ; Read-Ho
 $adresse = "http://localhost:$port/index.html"
 Write-Host ""
 Write-Host "  Aperçu du portfolio : $adresse"
-Write-Host "  Les photos ajoutées dans images/projets/... apparaissent en rechargeant la page (F5)."
+Write-Host "  Les photos et vidéos ajoutées dans images/projets/... apparaissent en rechargeant la page (F5)."
 Write-Host "  Fermer cette fenêtre pour arrêter l'aperçu."
 Write-Host ""
 if (-not $SansNavigateur) { Start-Process $adresse }
@@ -54,7 +55,19 @@ while ($serveur.IsListening) {
       $ext = [IO.Path]::GetExtension($fichier).ToLower()
       $rep.ContentType = if ($types.ContainsKey($ext)) { $types[$ext] } else { 'application/octet-stream' }
       $octets = [IO.File]::ReadAllBytes($fichier)
-      $rep.OutputStream.Write($octets, 0, $octets.Length)
+      $debut = 0
+      $fin = $octets.Length - 1
+      # Vidéo : le navigateur la demande par morceaux. On en envoie 1 Mo à la fois,
+      # pour que le serveur reste libre de répondre aux autres demandes.
+      if ($ctx.Request.Headers['Range'] -match '^bytes=(\d+)-(\d*)$' -and [int]$Matches[1] -le $fin) {
+        $debut = [int]$Matches[1]
+        if ($Matches[2]) { $fin = [Math]::Min($fin, [int]$Matches[2]) }
+        $fin = [Math]::Min($fin, $debut + 1MB - 1)
+        $rep.StatusCode = 206
+        $rep.Headers.Add('Content-Range', "bytes $debut-$fin/$($octets.Length)")
+      }
+      $rep.Headers.Add('Accept-Ranges', 'bytes')
+      $rep.OutputStream.Write($octets, $debut, $fin - $debut + 1)
     }
     else {
       $rep.StatusCode = 404

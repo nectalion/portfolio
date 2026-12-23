@@ -24,7 +24,7 @@ css/
 js/
   theme.js                 Mode clair / mode sombre (bouton du menu)
   menu.js                  Referme le menu du téléphone après un clic
-  galerie.js               Photos en plein écran et galeries automatiques des pages projet
+  galerie.js               Photos et vidéos en plein écran, galeries automatiques des pages projet
 
 outils/                    Rien ici n'est nécessaire au site en ligne
   apercu-local.cmd         Double-clic : aperçu local du site, galeries comprises
@@ -32,23 +32,24 @@ outils/                    Rien ici n'est nécessaire au site en ligne
   README.md                Cette notice
 
 images/
-  liste.json               Liste des photos, remplie par GitHub Pages : ne pas modifier
+  liste.json               Liste des photos et vidéos, remplie par GitHub Pages : ne pas modifier
   site/                    Photo de profil, icône d'onglet, images d'aperçu des liens
     apercu-lien.jpg        Aperçu d'un lien vers l'accueil, les projets ou les compétences
     apercu-<projet>.jpg    Aperçu d'un lien vers la page d'un projet
   projets/                 Un dossier par projet, au même nom que sa page
     robot-mini-sumo/
       couverture.jpg       Image principale (accueil, page Projets, haut de la page)
-      01-....jpg           Photos de la galerie
+      01-....mp4           Vidéo de la galerie (et 01-....jpg, son image de présentation)
+      02-....jpg           Photos de la galerie
   loisirs/                 Photos de la section « En dehors des cours »
 
 documents/
   cv-martin-maury.pdf      CV téléchargeable (garder ce nom : tous les boutons CV l'utilisent)
 ```
 
-## Ajouter des photos à un projet
+## Ajouter des photos ou une vidéo à un projet
 
-Il suffit de déposer les images dans le dossier du projet, par exemple
+Il suffit de déposer les fichiers dans le dossier du projet, par exemple
 `images/projets/robot-mini-sumo/`. Elles apparaissent toutes seules dans la section
 « Galerie photos » de la page, et s'ouvrent en grand au clic (flèches, clavier,
 glissement du doigt sur téléphone). Aucune page HTML à modifier.
@@ -59,10 +60,14 @@ glissement du doigt sur téléphone). Aucune page HTML à modifier.
   `02-la-carte-soudée.jpg` → « La carte soudée ». Les accents sont permis ici.
 - **Couverture** : `couverture.jpg` est l'image principale du projet. Elle n'est
   pas répétée dans la galerie. Pour la changer, remplacer ce fichier (même nom).
-- **Formats** : `.jpg`, `.png`, `.webp`, `.gif`, `.avif`.
+- **Formats** : `.jpg`, `.png`, `.webp`, `.gif`, `.avif` ; `.mp4` ou `.webm` pour une vidéo.
+- **Vidéo** : elle s'affiche avec un bouton de lecture et n'est téléchargée qu'au clic. Viser
+  moins de 30 secondes et de 10 Mo. Une image du même nom lui sert d'image de présentation
+  (`01-tour.mp4` et `01-tour.jpg`) ; sans elle, on voit le début de la vidéo.
 - **Poids** : réduire les photos de téléphone avant de les déposer
   (environ 1400 px de large, moins de 300 Ko) pour que la page reste rapide.
-- **Vie privée** : retirer les données GPS des photos prises au téléphone.
+- **Vie privée** : retirer les données GPS des photos et vidéos prises au téléphone, et le son
+  d'une vidéo si on y entend quelqu'un.
 
 **En ligne**, la liste des photos vient de `images/liste.json`, que GitHub Pages remplit
 à chaque publication : une photo ajoutée au dépôt apparaît dès que le site est republié

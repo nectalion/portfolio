@@ -1,5 +1,5 @@
 /* ============================================================
-   PHOTOS : VISIONNEUSE ET GALERIES AUTOMATIQUES
+   PHOTOS ET VIDÉOS : VISIONNEUSE ET GALERIES AUTOMATIQUES
    ------------------------------------------------------------
    1. Visionneuse plein écran, commune à tout le site : flèches
       à l'écran et au clavier, glissement du doigt, Échap ou clic
@@ -9,8 +9,8 @@
       La légende est l'attribut data-legende du lien ou, à défaut,
       le texte alternatif (alt) de la photo.
 
-   3. Pages projet : affiche toutes les images déposées dans
-      images/projets/<nom-du-projet>/
+   3. Pages projet : affiche toutes les images et vidéos déposées
+      dans images/projets/<nom-du-projet>/
       - « couverture.jpg » est l'image principale de la page :
         elle ouvre la visionneuse en premier et n'est pas répétée
         dans la grille de vignettes.
@@ -18,6 +18,10 @@
         01-, 02-… pour choisir l'ordre.
       - Le nom du fichier devient la légende :
         « 02-la-carte-soudée.jpg » → « La carte soudée ».
+      - Une vidéo (.mp4 ou .webm) se range parmi les photos, avec un
+        bouton de lecture. Une image du même nom lui sert d'image de
+        présentation (01-tour.mp4 et 01-tour.jpg) ; à défaut, on voit
+        le début de la vidéo. Elle n'est téléchargée qu'au clic.
 
    Où le script trouve la liste des photos d'un projet :
    - en ligne : dans images/liste.json, que GitHub Pages remplit
@@ -33,16 +37,17 @@
      1. VISIONNEUSE PLEIN ÉCRAN
      ============================================================ */
 
-  var boite, imageBoite, texteBoite, precedent, suivant;
+  var boite, imageBoite, videoBoite, texteBoite, precedent, suivant;
   var photos = [], courant = 0, declencheur = null;
 
   function creerVisionneuse() {
     boite = document.createElement('dialog');
     boite.className = 'galerie-boite';
-    boite.setAttribute('aria-label', 'Visionneuse de photos');
+    boite.setAttribute('aria-label', 'Visionneuse de photos et de vidéos');
     boite.innerHTML =
       '<figure class="galerie-boite__cadre">' +
         '<img class="galerie-boite__image" alt="" />' +
+        '<video class="galerie-boite__image galerie-boite__video" controls loop playsinline preload="metadata" hidden></video>' +
         '<figcaption class="galerie-boite__legende" aria-live="polite"></figcaption>' +
       '</figure>' +
       '<button type="button" class="galerie-boite__bouton galerie-boite__precedent" aria-label="Photo précédente">‹</button>' +
@@ -50,7 +55,8 @@
       '<button type="button" class="galerie-boite__bouton galerie-boite__fermer" aria-label="Fermer">×</button>';
     document.body.appendChild(boite);
 
-    imageBoite = boite.querySelector('.galerie-boite__image');
+    imageBoite = boite.querySelector('img');
+    videoBoite = boite.querySelector('video');
     texteBoite = boite.querySelector('.galerie-boite__legende');
     precedent = boite.querySelector('.galerie-boite__precedent');
     suivant = boite.querySelector('.galerie-boite__suivant');
@@ -69,15 +75,22 @@
       else if (e.key === 'ArrowRight') { e.preventDefault(); aller(1); }
     });
 
+    videoBoite.addEventListener('loadedmetadata', function () {
+      if (videoBoite.videoWidth) proportions(videoBoite.videoWidth / videoBoite.videoHeight);
+    });
+
     boite.addEventListener('close', function () {
+      arreterVideo();
       document.documentElement.classList.remove('galerie-ouverte');
       if (declencheur) declencheur.focus({ preventScroll: true });
     });
 
-    // Glissement du doigt sur mobile
+    // Glissement du doigt sur mobile (sauf en bas d'une vidéo : c'est sa barre de lecture)
     var departX = null, departY = null;
     boite.addEventListener('touchstart', function (e) {
-      departX = e.touches[0].clientX; departY = e.touches[0].clientY;
+      var doigt = e.touches[0];
+      var surLecture = e.target === videoBoite && doigt.clientY > videoBoite.getBoundingClientRect().bottom - 80;
+      departX = surLecture ? null : doigt.clientX; departY = doigt.clientY;
     }, { passive: true });
     boite.addEventListener('touchend', function (e) {
       if (departX === null) return;
@@ -88,11 +101,39 @@
     });
   }
 
-  function montrer(index) {
+  // Largeur de la vidéo à l'écran : calculée dans style.css à partir de ses proportions
+  function proportions(rapport) { videoBoite.style.setProperty('--rapport', rapport); }
+
+  function arreterVideo() {
+    if (!videoBoite.hasAttribute('src')) return;
+    videoBoite.pause();
+    videoBoite.removeAttribute('src');
+    videoBoite.load();   // arrête aussi le téléchargement
+  }
+
+  // lire : démarre la vidéo tout de suite (clic sur sa vignette)
+  function montrer(index, lire) {
     courant = (index + photos.length) % photos.length;
     var photo = photos[courant];
-    imageBoite.src = photo.src;
-    imageBoite.alt = photo.legende;
+    var clavierSurVideo = document.activeElement === videoBoite;
+    arreterVideo();
+    imageBoite.hidden = !!photo.video;
+    videoBoite.hidden = !photo.video;
+    // La vidéo cachée ne reçoit plus le clavier : sans cela, les flèches ne répondraient plus
+    if (clavierSurVideo && !photo.video) suivant.focus();
+    if (photo.video) {
+      if (photo.affiche) videoBoite.poster = photo.affiche; else videoBoite.removeAttribute('poster');
+      if (photo.rapport) proportions(photo.rapport);
+      videoBoite.setAttribute('aria-label', photo.legende || 'Vidéo du projet');
+      videoBoite.src = photo.src;
+      if (lire) {
+        var lecture = videoBoite.play();
+        if (lecture && lecture.catch) lecture.catch(function () { /* refusée par le navigateur : le bouton de lecture reste là */ });
+      }
+    } else {
+      imageBoite.src = photo.src;
+      imageBoite.alt = photo.legende;
+    }
     var plusieurs = photos.length > 1;
     var position = plusieurs ? (courant + 1) + ' / ' + photos.length : '';
     texteBoite.textContent = [photo.legende, position].filter(Boolean).join(' — ');
@@ -102,22 +143,24 @@
     // Précharge les photos voisines pour un défilement fluide
     if (plusieurs) {
       [1, -1].forEach(function (pas) {
-        var voisine = new Image();
-        voisine.src = photos[(courant + pas + photos.length) % photos.length].src;
+        var suite = photos[(courant + pas + photos.length) % photos.length];
+        var adresse = suite.video ? suite.affiche : suite.src;
+        if (adresse) new Image().src = adresse;
       });
     }
   }
 
   function aller(pas) { if (photos.length > 1) montrer(courant + pas); }
 
-  // liste : [{ src, legende }] ; index : première photo affichée ;
+  // liste : [{ src, legende }], avec video: true et affiche pour une vidéo ;
+  // index : première photo affichée ;
   // element : ce qui a été cliqué, pour y revenir à la fermeture
   function ouvrir(liste, index, element) {
     if (!liste.length) return;
     if (!boite) creerVisionneuse();
     photos = liste;
     declencheur = element;
-    montrer(index);
+    montrer(index, true);
     document.documentElement.classList.add('galerie-ouverte');
     if (typeof boite.showModal === 'function') boite.showModal();
     else boite.setAttribute('open', '');
@@ -153,7 +196,8 @@
      3. PAGES PROJET : GALERIE AUTOMATIQUE
      ============================================================ */
 
-  var EXTENSIONS = /\.(jpe?g|png|webp|gif|avif)$/i;
+  var IMAGES = /\.(jpe?g|png|webp|gif|avif)$/i;
+  var VIDEOS = /\.(mp4|webm)$/i;
   var COUVERTURE = /^couverture\./i;
   var CACHE_MINUTES = 10;
 
@@ -267,17 +311,33 @@
 
     var bouton = document.createElement('button');
     bouton.type = 'button';
-    bouton.className = 'galerie__lien';
-    bouton.setAttribute('aria-label', 'Agrandir : ' + (photo.legende || 'photo ' + (position + 1)));
-    bouton.addEventListener('click', function () { ouvrir(photosProjet, position, bouton); });
+    bouton.className = 'galerie__lien' + (photo.video ? ' galerie__lien--video' : '');
+    bouton.setAttribute('aria-label', (photo.video ? 'Lire la vidéo : ' : 'Agrandir : ')
+      + (photo.legende || (photo.video ? 'vidéo ' : 'photo ') + (position + 1)));
 
-    var img = document.createElement('img');
-    img.src = photo.src;
-    img.alt = photo.legende;
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    bouton.appendChild(img);
+    var apercu;
+    if (photo.video && !photo.affiche) {   // pas d'image de présentation : début de la vidéo
+      apercu = document.createElement('video');
+      apercu.src = photo.src + '#t=0.1';
+      apercu.preload = 'metadata';
+      apercu.muted = true;
+      apercu.playsInline = true;
+      apercu.tabIndex = -1;
+    } else {
+      apercu = document.createElement('img');
+      apercu.src = photo.affiche || photo.src;
+      apercu.alt = photo.legende;
+      apercu.loading = 'lazy';
+      apercu.decoding = 'async';
+    }
+    bouton.appendChild(apercu);
     figure.appendChild(bouton);
+
+    bouton.addEventListener('click', function () {
+      var l = apercu.naturalWidth || apercu.videoWidth, h = apercu.naturalHeight || apercu.videoHeight;
+      if (l && h) photo.rapport = l / h;
+      ouvrir(photosProjet, position, bouton);
+    });
 
     if (photo.legende) {
       var texte = document.createElement('figcaption');
@@ -287,20 +347,45 @@
     return figure;
   }
 
+  function sansExtension(nom) { return nom.replace(/\.[^.]+$/, '').toLowerCase(); }
+
+  function compter(nombre, mot) { return nombre ? nombre + ' ' + mot + (nombre > 1 ? 's' : '') : ''; }
+
   function afficher(noms) {
-    var images = noms
-      .filter(function (nom) { return EXTENSIONS.test(nom) && !COUVERTURE.test(nom) && nom.indexOf('/') < 0; })
+    var fichiers = noms
+      .filter(function (nom) { return (IMAGES.test(nom) || VIDEOS.test(nom)) && !COUVERTURE.test(nom) && nom.indexOf('/') < 0; })
       .sort(function (a, b) { return a.localeCompare(b, 'fr', { numeric: true, sensitivity: 'base' }); });
-    if (!images.length) return;   // rien d'autre que la couverture : la section reste cachée
+
+    // Une image qui porte le même nom qu'une vidéo est son image de présentation, pas une photo de plus
+    var videos = fichiers.filter(function (nom) { return VIDEOS.test(nom); });
+    var nomsVideos = videos.map(sansExtension), affiches = {};
+    var images = fichiers.filter(function (nom) {
+      if (VIDEOS.test(nom)) return false;
+      if (nomsVideos.indexOf(sansExtension(nom)) < 0) return true;
+      affiches[sansExtension(nom)] = nom;
+      return false;
+    });
+    if (!images.length && !videos.length) return;   // rien d'autre que la couverture : la section reste cachée
 
     grille.innerHTML = '';
-    images.forEach(function (nom) {
-      photosProjet.push({ src: dossier + encodeURIComponent(nom), legende: legende(nom) });
+    fichiers.forEach(function (nom) {
+      var video = VIDEOS.test(nom), affiche = affiches[sansExtension(nom)];
+      if (!video && images.indexOf(nom) < 0) return;
+      photosProjet.push({
+        src: dossier + encodeURIComponent(nom),
+        legende: legende(nom),
+        video: video,
+        affiche: video && affiche ? dossier + encodeURIComponent(affiche) : ''
+      });
       grille.appendChild(vignette(photosProjet[photosProjet.length - 1], photosProjet.length - 1));
     });
 
     section.querySelector('.galerie-projet__nombre').textContent =
-      images.length + (images.length > 1 ? ' photos' : ' photo');
+      [compter(videos.length, 'vidéo'), compter(images.length, 'photo')].filter(Boolean).join(', ');
+    if (videos.length) {
+      section.querySelector('.detail__h2').textContent =
+        (images.length ? 'Photos et vidéo' : 'Vidéo') + (videos.length > 1 ? 's' : '');
+    }
     section.hidden = false;
   }
 
