@@ -1,4 +1,4 @@
-# Portfolio — MAURY Martin
+# Portfolio — Martin MAURY
 
 Site statique (HTML et CSS, avec trois petits scripts : mode sombre, menu du téléphone, photos),
 publié sur https://nectalion.github.io/portfolio/

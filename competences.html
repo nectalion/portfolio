@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Compétences — MAURY Martin</title>
+  <title>Compétences — Martin MAURY</title>
   <meta name="description" content="Compétences de Martin MAURY, étudiant en BUT GEII parcours ESE : concevoir, vérifier, maintenir et implanter des systèmes électroniques, selon le référentiel national. Des preuves tirées de ses projets : soudure CMS, KiCad, Proteus, mesures, ATmega328P." />
-  <meta name="author" content="MAURY Martin" />
-  <script src="js/theme.js?v=5"></script> <!-- mode clair ou sombre : à charger avant les styles -->
+  <meta name="author" content="Martin MAURY" />
+  <script src="js/theme.js?v=6"></script> <!-- mode clair ou sombre : à charger avant les styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" />
-  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
   <link rel="icon" href="images/site/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#212738" />
-  <script src="js/menu.js?v=5" defer></script>
-  <script src="js/galerie.js?v=5" defer></script>
+  <script src="js/menu.js?v=6" defer></script>
+  <script src="js/galerie.js?v=6" defer></script>
 
   <!-- Aperçu du lien sur LinkedIn et les messageries (Open Graph) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
-  <meta property="og:site_name" content="Martin Maury — Portfolio" />
-  <meta property="og:title" content="Compétences — MAURY Martin" />
+  <meta property="og:site_name" content="Martin MAURY — Portfolio" />
+  <meta property="og:title" content="Compétences — Martin MAURY" />
   <meta property="og:description" content="Compétences de Martin MAURY, étudiant en BUT GEII parcours ESE : concevoir, vérifier, maintenir et implanter des systèmes électroniques, avec des preuves tirées de ses projets." />
   <meta property="og:url" content="https://nectalion.github.io/portfolio/competences.html" />
   <meta property="og:image" content="https://nectalion.github.io/portfolio/images/site/apercu-lien.jpg" />
@@ -43,7 +43,7 @@
     <input type="checkbox" id="nav-toggle" class="nav-checkbox" aria-label="Menu" aria-controls="menu-principal" />
     <div class="nav-conteneur">
 
-      <a href="index.html" class="nav-logo">Martin <span>Maury</span></a>
+      <a href="index.html" class="nav-logo">Martin <span>MAURY</span></a>
 
       <label for="nav-toggle" class="nav-hamburger" aria-hidden="true">
         <span class="nav-hamburger__trait"></span>
@@ -81,7 +81,7 @@
           un clic sur un projet ou une image les ouvre.
         </p>
 
-        <nav class="sommaire" aria-label="Les quatre compétences">
+        <nav class="sommaire" id="sommaire" aria-label="Les quatre compétences">
           <a href="#concevoir" class="sommaire__lien"><span class="competence__code">C1</span> Concevoir</a>
           <a href="#verifier" class="sommaire__lien"><span class="competence__code">C2</span> Vérifier</a>
           <a href="#maintenir" class="sommaire__lien"><span class="competence__code">C3</span> Maintenir</a>
@@ -169,6 +169,7 @@
               </div>
             </li>
           </ul>
+          <p class="competence__retour"><a href="#sommaire">↑ Revenir au sommaire</a></p>
         </article>
 
         <!-- ================= C2 VÉRIFIER ================= -->
@@ -239,6 +240,7 @@
               </div>
             </li>
           </ul>
+          <p class="competence__retour"><a href="#sommaire">↑ Revenir au sommaire</a></p>
         </article>
 
         <!-- ================= C3 MAINTENIR ================= -->
@@ -290,6 +292,7 @@
               </div>
             </li>
           </ul>
+          <p class="competence__retour"><a href="#sommaire">↑ Revenir au sommaire</a></p>
         </article>
 
         <!-- ================= C4 IMPLANTER ================= -->
@@ -325,6 +328,7 @@
               </div>
             </li>
           </ul>
+          <p class="competence__retour"><a href="#sommaire">↑ Revenir au sommaire</a></p>
         </article>
 
       </div>
@@ -354,6 +358,11 @@
             <p class="outil-carte__usage"><a href="projets/robot-mini-sumo.html">Robot mini-sumo</a><span class="outil-carte__comp">Concevoir · Implanter</span></p>
           </article>
           <article class="outil-carte">
+            <h3 class="outil-carte__nom">Soudure</h3>
+            <p class="outil-carte__role">Assembler la carte en fixant les composants à l'étain, y compris les CMS, qui mesurent quelques millimètres et se posent en surface.</p>
+            <p class="outil-carte__usage"><a href="projets/robot-mini-sumo.html">Robot</a>, <a href="projets/kart-helice.html">kart</a>, <a href="projets/thermometre-bain-bebe.html">thermomètre</a><span class="outil-carte__comp">Implanter</span></p>
+          </article>
+          <article class="outil-carte">
             <h3 class="outil-carte__nom">Oscilloscope</h3>
             <p class="outil-carte__role">Appareil de mesure qui affiche un signal électrique et son évolution dans le temps.</p>
             <p class="outil-carte__usage"><a href="projets/kart-helice.html">Kart</a>, <a href="projets/carte-lumiere-rafale.html">Rafale</a><span class="outil-carte__comp">Vérifier · Maintenir</span></p>
@@ -362,6 +371,11 @@
             <h3 class="outil-carte__nom">Multimètre</h3>
             <p class="outil-carte__role">Appareil de mesure des tensions, des courants et des résistances.</p>
             <p class="outil-carte__usage"><a href="projets/thermometre-bain-bebe.html">Thermomètre</a><span class="outil-carte__comp">Vérifier</span></p>
+          </article>
+          <article class="outil-carte">
+            <h3 class="outil-carte__nom">Pied à coulisse</h3>
+            <p class="outil-carte__role">Instrument de mesure des petites longueurs, affichées au centième de millimètre&nbsp;: taille de la carte, diamètre des trous.</p>
+            <p class="outil-carte__usage"><a href="projets/thermometre-bain-bebe.html">Thermomètre</a>, <a href="projets/kart-helice.html">kart</a><span class="outil-carte__comp">Vérifier · Maintenir</span></p>
           </article>
         </div>
       </div>
@@ -400,7 +414,7 @@
   <footer class="footer">
     <div class="conteneur footer__ligne">
       <div class="footer__identite">
-        <span class="footer__logo">Martin <span>Maury</span></span>
+        <span class="footer__logo">Martin <span>MAURY</span></span>
         <span class="footer__tagline">BUT GEII · parcours ESE · IUT de Bordeaux</span>
       </div>
       <nav class="footer__nav" aria-label="Navigation pied de page">
@@ -418,7 +432,7 @@
       </div>
     </div>
     <div class="conteneur">
-      <p class="footer__copyright">© MAURY Martin — Tous droits réservés</p>
+      <p class="footer__copyright">© Martin MAURY — Tous droits réservés</p>
     </div>
   </footer>
 

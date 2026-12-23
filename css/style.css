@@ -1,5 +1,5 @@
 /* ============================================================
-   PORTFOLIO — MAURY Martin
+   PORTFOLIO — Martin MAURY
    style.css — Feuille de styles commune à toutes les pages
 
    Palette : #FFFFFF (blanc) | #212738 (bleu nuit) | #F97068 (corail)
@@ -675,7 +675,7 @@ ul, ol { list-style: none; }
 }
 
 /* Très gros texte : 3:1 suffit (WCAG), d'où un corail à peine plus soutenu que l'accent */
-.hero__prenom { color: #EC6158; }
+.hero__famille { color: #EC6158; }
 
 .hero__role {
   font-size: 1.02rem;
@@ -1815,6 +1815,10 @@ ul, ol { list-style: none; }
 
 .competence + .competence { margin-top: 2rem; }
 
+/* Lien pour remonter au choix des compétences : seulement sur tablette et
+   téléphone, où la page devient très longue */
+.competence__retour { display: none; }
+
 .competence__entete {
   display: flex;
   flex-wrap: wrap;
@@ -1887,7 +1891,7 @@ ul, ol { list-style: none; }
 /* Pas d'image dans la ligne : le texte prend la place */
 .acquis__fait:last-child { grid-column: 2 / -1; }
 
-.acquis:last-child .acquis__ligne:last-child {
+.acquis:last-of-type .acquis__ligne:last-child {
   border-bottom: none;
   padding-bottom: 0;
 }
@@ -1989,9 +1993,14 @@ ul, ol { list-style: none; }
 /* --- Mes outils : une carte par outil, avec à quoi il m'a servi --- */
 .outils-grille {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(12, 1fr);
   gap: 1rem;
 }
+
+/* Sept outils : quatre pour concevoir et fabriquer, puis trois pour mesurer */
+.outil-carte { grid-column: span 3; }
+
+.outil-carte:nth-child(n + 5) { grid-column: span 4; }
 
 .outil-carte {
   display: flex;
@@ -2204,7 +2213,7 @@ ul, ol { list-style: none; }
 @media (max-width: 900px) {
 
   /* Navigation un peu plus serrée */
-  .nav-menu { gap: 1.4rem; }
+  .nav-menu { gap: 1.15rem; }
 
   /* Héros : photo plus petite, toujours à côté du texte */
   .hero { padding-top: var(--esp-lg); }
@@ -2263,6 +2272,29 @@ ul, ol { list-style: none; }
   .acquis__fait:last-child { grid-column: auto; }
 
   .acquis__images { max-width: 24rem; }
+
+  .competence__retour {
+    display: block;
+    margin-top: 1.4rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--bordure);
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .competence__retour a {
+    display: block;
+    padding: 0.7rem 0;
+    color: var(--accent-texte);
+  }
+
+  .outils-grille { grid-template-columns: repeat(2, 1fr); }
+
+  .outil-carte,
+  .outil-carte:nth-child(n + 5) { grid-column: auto; }
+
+  .outil-carte:last-child { grid-column: 1 / -1; }
 }
 
 
@@ -2500,6 +2532,8 @@ ul, ol { list-style: none; }
   .sommaire { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 
   .sommaire__lien { gap: 0.45rem; padding: 0.7rem 0.5rem; }
+
+  .outils-grille { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 
   .competence { padding: 1.25rem; }
 }
