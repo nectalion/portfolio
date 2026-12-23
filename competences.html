@@ -4,23 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Compétences — MAURY Martin</title>
-  <meta name="description" content="Compétences de Martin MAURY, étudiant en BUT GEII parcours ESE : concevoir, vérifier et implanter des systèmes électroniques. Soudure dont CMS, conception de circuits sous KiCad et Proteus, simulation, mesures, programmation d'ATmega328P." />
+  <meta name="description" content="Compétences de Martin MAURY, étudiant en BUT GEII parcours ESE : concevoir, vérifier, maintenir et implanter des systèmes électroniques, selon le référentiel national. Des preuves tirées de ses projets : soudure CMS, KiCad, Proteus, mesures, ATmega328P." />
   <meta name="author" content="MAURY Martin" />
-  <script src="js/theme.js?v=4"></script> <!-- mode clair ou sombre : à charger avant les styles -->
+  <script src="js/theme.js?v=5"></script> <!-- mode clair ou sombre : à charger avant les styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" />
-  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
   <link rel="icon" href="images/site/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#212738" />
-  <script src="js/menu.js?v=4" defer></script>
+  <script src="js/menu.js?v=5" defer></script>
+  <script src="js/galerie.js?v=5" defer></script>
 
   <!-- Aperçu du lien sur LinkedIn et les messageries (Open Graph) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="Martin Maury — Portfolio" />
   <meta property="og:title" content="Compétences — MAURY Martin" />
-  <meta property="og:description" content="Compétences de Martin MAURY, étudiant en BUT GEII parcours ESE : concevoir, vérifier et implanter des systèmes électroniques, avec des preuves tirées de ses projets." />
+  <meta property="og:description" content="Compétences de Martin MAURY, étudiant en BUT GEII parcours ESE : concevoir, vérifier, maintenir et implanter des systèmes électroniques, avec des preuves tirées de ses projets." />
   <meta property="og:url" content="https://nectalion.github.io/portfolio/competences.html" />
   <meta property="og:image" content="https://nectalion.github.io/portfolio/images/site/apercu-lien.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -70,118 +71,262 @@
 
   <main id="contenu-principal">
 
-    <header class="en-tete-page">
+    <header class="en-tete-page en-tete-page--sommaire">
       <div class="conteneur">
         <h1 class="titre-section">Mes compétences</h1>
         <p class="en-tete-page__sous-titre">
-          Ce que je sais faire, rangé selon les trois compétences de mon BUT GEII
-          (parcours Électronique et Systèmes Embarqués). Pour chacune, ce que j'ai réellement fait dans mes projets.
+          Le <a href="https://www.francecompetences.fr/recherche/rncp/41579/" class="lien-texte" target="_blank" rel="noopener">référentiel national</a>
+          du BUT GEII, parcours Électronique et Systèmes Embarqués, fixe quatre compétences. Chacune est détaillée en
+          «&nbsp;apprentissages critiques&nbsp;» (AC). Pour chaque AC, voici ce que j'ai fait et les preuves&nbsp;:
+          un clic sur un projet ou une image les ouvre.
         </p>
+
+        <nav class="sommaire" aria-label="Les quatre compétences">
+          <a href="#concevoir" class="sommaire__lien"><span class="competence__code">C1</span> Concevoir</a>
+          <a href="#verifier" class="sommaire__lien"><span class="competence__code">C2</span> Vérifier</a>
+          <a href="#maintenir" class="sommaire__lien"><span class="competence__code">C3</span> Maintenir</a>
+          <a href="#implanter" class="sommaire__lien"><span class="competence__code">C4</span> Implanter</a>
+        </nav>
       </div>
     </header>
 
-    <!-- ================= POINTS FORTS ================= -->
-    <section class="section section--serree" aria-labelledby="titre-points-forts">
+    <!-- ================= LES QUATRE COMPÉTENCES DU BUT GEII =================
+         Une carte par compétence, une ligne par apprentissage critique (AC).
+         Codes et intitulés : programme national du BUT GEII, parcours ESE.
+         Dans chaque ligne : ce que j'ai fait, les liens vers les projets
+         (class="preuve-lien") et les images cliquables (class="preuve-image").
+         Ajouter ou changer une preuve : voir outils/README.md.
+         ====================================================================== -->
+    <section class="section section--teinte" aria-label="Compétences du BUT GEII">
       <div class="conteneur">
-        <h2 class="sur-titre" id="titre-points-forts">Mes points forts</h2>
-        <div class="points-forts">
-          <article class="point-fort">
-            <span class="point-fort__num">01</span>
-            <h3 class="point-fort__titre">Soudure et fabrication</h3>
-            <p class="point-fort__texte">Des cartes électroniques soudées, assemblées puis testées à chacun de mes quatre projets.</p>
-          </article>
-          <article class="point-fort">
-            <span class="point-fort__num">02</span>
-            <h3 class="point-fort__titre">Conception de circuits</h3>
-            <p class="point-fort__texte">Du cahier des charges au schéma sous KiCad et Proteus.</p>
-          </article>
-          <article class="point-fort">
-            <span class="point-fort__num">03</span>
-            <h3 class="point-fort__titre">Travail en équipe et gestion de projet</h3>
-            <p class="point-fort__texte">Quatre projets en équipe, du binôme à six personnes. Chef de projet du robot mini-sumo.</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <!-- ================= COMPÉTENCES DU BUT ================= -->
-    <section class="section section--teinte" aria-labelledby="titre-comp-but">
-      <div class="conteneur">
-        <div class="section__entete">
-          <h2 class="titre-section" id="titre-comp-but">Compétences du BUT GEII</h2>
-          <p class="section__note">Référentiel national · parcours ESE</p>
-        </div>
-        <div class="comps-but">
-          <article class="comp-but" id="concevoir">
-            <header class="comp-but__entete">
-              <span class="comp-but__code">C1</span>
-              <h3 class="comp-but__verbe">Concevoir</h3>
-              <p class="comp-but__officiel">Concevoir la partie GEII d'un système</p>
-            </header>
-            <p class="comp-but__clair">Transformer une demande écrite (le cahier des charges) en plan de carte électronique&nbsp;: quels composants, comment ils sont reliés et où ils se placent.</p>
+        <!-- ================= C1 CONCEVOIR ================= -->
+        <article class="competence" id="concevoir" aria-labelledby="titre-concevoir">
+          <header class="competence__entete">
+            <span class="competence__code">C1</span>
+            <h2 class="competence__verbe" id="titre-concevoir">Concevoir</h2>
+            <p class="competence__officiel">Concevoir la partie GEII d'un système</p>
+            <p class="competence__clair">Transformer une demande écrite (le cahier des charges) en plan de carte électronique&nbsp;: quels composants, comment ils sont reliés et où ils se placent.</p>
+          </header>
 
-            <h4 class="comp-but__sous-titre">Ce que je sais faire</h4>
-            <ul class="comp-but__liste">
-              <li>Découper un système en blocs&nbsp;: ce qui mesure, ce qui décide, ce qui agit et ce qui alimente</li>
-              <li>Choisir les composants et calculer leurs valeurs pour tenir le cahier des charges</li>
-              <li>Dessiner le schéma électrique, puis le routage&nbsp;: le tracé des pistes de cuivre de la carte</li>
-            </ul>
+          <h3 class="niveau"><span class="niveau__annee">Niveau 1 · 1re année</span> Mener une conception partielle intégrant une démarche projet</h3>
+          <ul class="acquis">
+            <li class="acquis__ligne">
+              <p class="acquis__officiel"><span class="acquis__code">AC11.01</span> Produire une analyse fonctionnelle d'un système simple</p>
+              <div class="acquis__fait">
+                <p class="acquis__texte">Pour le robot, le kart et le thermomètre, j'ai découpé le système en quatre blocs avec mon équipe&nbsp;: percevoir, décider, agir et alimenter. Chaque demande du client est reliée au bloc qui doit y répondre.</p>
+                <p class="acquis__liens"><a href="projets/robot-mini-sumo.html#fonctionnement" class="preuve-lien">Robot mini-sumo</a> <a href="projets/kart-helice.html#fonctionnement" class="preuve-lien">Kart à hélice</a> <a href="projets/thermometre-bain-bebe.html#fonctionnement" class="preuve-lien">Thermomètre</a></p>
+              </div>
+              <div class="acquis__images">
+                <a href="images/preuves/robot-architecture.png" class="preuve-image"><img src="images/preuves/robot-architecture.png" alt="Architecture du robot&nbsp;: chaque exigence du cahier des charges est reliée à un bloc" width="1500" height="851" loading="lazy" /> <span class="preuve-image__legende">Architecture du robot</span></a>
+              </div>
+            </li>
+            <li class="acquis__ligne">
+              <p class="acquis__officiel"><span class="acquis__code">AC11.02</span> Réaliser un prototype pour des solutions techniques matériel et/ou logiciel</p>
+              <div class="acquis__fait">
+                <p class="acquis__texte">Avant de fabriquer la carte du robot, nous avons monté et programmé chaque fonction séparément sur une carte Arduino, qui utilise le même microcontrôleur. J'ai écrit le code des capteurs et une partie du code de test des moteurs.</p>
+                <p class="acquis__liens"><a href="projets/robot-mini-sumo.html#essais" class="preuve-lien">Robot mini-sumo</a></p>
+              </div>
+              <div class="acquis__images">
+                <a href="images/preuves/robot-essais-du-prototype.png" class="preuve-image"><img src="images/preuves/robot-essais-du-prototype.png" alt="Extraits du dossier de conception du robot&nbsp;: essais du prototype, tous conformes" width="1300" height="774" loading="lazy" /> <span class="preuve-image__legende">Essais du prototype</span></a>
+              </div>
+            </li>
+            <li class="acquis__ligne">
+              <p class="acquis__officiel"><span class="acquis__code">AC11.03</span> Rédiger un dossier de fabrication à partir d'un dossier de conception</p>
+              <div class="acquis__fait">
+                <p class="acquis__texte">J'ai rédigé seul le dossier de fabrication de la carte du Rafale&nbsp;: schéma, liste des composants, typons (les dessins des pistes, à reproduire sur le cuivre), plans de perçage et d'implantation. J'ai fait celui de la télécommande du kart avec un camarade.</p>
+                <p class="acquis__liens"><a href="projets/carte-lumiere-rafale.html#mon-role" class="preuve-lien">Rafale miniature</a> <a href="projets/kart-helice.html#mon-role" class="preuve-lien">Kart à hélice</a></p>
+              </div>
+              <div class="acquis__images">
+                <a href="images/preuves/rafale-typon.png" class="preuve-image"><img src="images/preuves/rafale-typon.png" alt="Typon de la carte du Rafale&nbsp;: le dessin des pistes, à reproduire sur le cuivre" width="1400" height="802" loading="lazy" /> <span class="preuve-image__legende">Typon du Rafale</span></a>
+                <a href="images/preuves/kart-routage-de-la-telecommande.png" class="preuve-image"><img src="images/preuves/kart-routage-de-la-telecommande.png" alt="Routage de la télécommande du kart, sous Proteus (ARES)" width="1050" height="745" loading="lazy" /> <span class="preuve-image__legende">Routage de la télécommande</span></a>
+              </div>
+            </li>
+          </ul>
 
-            <h4 class="comp-but__sous-titre">Preuves dans mes projets</h4>
-            <ul class="preuves">
-              <li><a href="projets/robot-mini-sumo.html" class="preuve__projet">Robot mini-sumo</a><span class="preuve__texte">schéma à deux, bilan des 23 broches du microcontrôleur, puis routage seul de la carte double face sous KiCad</span></li>
-              <li><a href="projets/kart-helice.html" class="preuve__projet">Kart à hélice télécommandé</a><span class="preuve__texte">cœur de la télécommande&nbsp;: microcontrôleur ATmega328P, horloge à quartz 16&nbsp;MHz, circuit de démarrage et connecteur de programmation</span></li>
-              <li><a href="projets/thermometre-bain-bebe.html" class="preuve__projet">Thermomètre de bain bébé</a><span class="preuve__texte">choix du capteur LM35, calcul des seuils de 36 et 39&nbsp;°C et de la batterie pour 24&nbsp;h d'autonomie, schéma complet</span></li>
-              <li><a href="projets/carte-lumiere-rafale.html" class="preuve__projet">Carte lumière — Rafale miniature</a><span class="preuve__texte">calcul des composants du NE555 pour un flash de 0,1&nbsp;s toutes les 1,9&nbsp;s</span></li>
-            </ul>
-          </article>
-          <article class="comp-but" id="verifier">
-            <header class="comp-but__entete">
-              <span class="comp-but__code">C2</span>
-              <h3 class="comp-but__verbe">Vérifier</h3>
-              <p class="comp-but__officiel">Vérifier la partie GEII d'un système</p>
-            </header>
-            <p class="comp-but__clair">S'assurer qu'une carte fait bien ce qu'on attend d'elle&nbsp;: la simuler sur ordinateur avant de la fabriquer, puis la mesurer et la corriger une fois réelle.</p>
+          <h3 class="niveau"><span class="niveau__annee">Niveau 2 · 2e année (en cours)</span> Concevoir un système en fiabilisant les solutions proposées</h3>
+          <ul class="acquis">
+            <li class="acquis__ligne">
+              <p class="acquis__officiel"><span class="acquis__code">AC21.01</span> Proposer des solutions techniques liées à l'analyse fonctionnelle</p>
+              <div class="acquis__fait">
+                <p class="acquis__texte">Avec mes équipes, j'ai justifié le choix des composants face au cahier des charges&nbsp;: le capteur du thermomètre, le microcontrôleur de la télécommande du kart et celui du robot, choisi parmi quatre modèles. J'ai aussi défini le message infrarouge envoyé au kart (protocole NEC). J'ai ensuite tracé seul les pistes de la carte du robot, sur ses deux faces.</p>
+                <p class="acquis__liens"><a href="projets/thermometre-bain-bebe.html#mon-role" class="preuve-lien">Thermomètre</a> <a href="projets/kart-helice.html#mon-role" class="preuve-lien">Kart à hélice</a> <a href="projets/robot-mini-sumo.html#mon-role" class="preuve-lien">Robot mini-sumo</a></p>
+              </div>
+              <div class="acquis__images">
+                <a href="images/preuves/robot-choix-du-microcontroleur.png" class="preuve-image"><img src="images/preuves/robot-choix-du-microcontroleur.png" alt="Quatre microcontrôleurs notés sur les mêmes critères pour le robot&nbsp;: l'ATmega328P est retenu" width="1400" height="887" loading="lazy" /> <span class="preuve-image__legende">Choix du microcontrôleur</span></a>
+                <a href="images/preuves/robot-carte-en-3d.jpg" class="preuve-image"><img src="images/preuves/robot-carte-en-3d.jpg" alt="Les deux faces de la carte du robot, en vue 3D" width="1420" height="700" loading="lazy" /> <span class="preuve-image__legende">Carte du robot en 3D</span></a>
+              </div>
+            </li>
+            <li class="acquis__ligne">
+              <p class="acquis__officiel"><span class="acquis__code">AC21.02</span> Dérisquer les solutions techniques retenues</p>
+              <div class="acquis__fait">
+                <p class="acquis__texte">Dérisquer, c'est s'assurer qu'une idée fonctionne avant de la fabriquer. J'ai simulé le clignotement du Rafale (2,08&nbsp;s et 0,104&nbsp;s, dans la tolérance de ±20&nbsp;%) et, avec mon binôme, les seuils du thermomètre. Pour le robot, cinq essais ont validé nos choix.</p>
+                <p class="acquis__liens"><a href="projets/carte-lumiere-rafale.html#mon-role" class="preuve-lien">Rafale miniature</a> <a href="projets/thermometre-bain-bebe.html#mon-role" class="preuve-lien">Thermomètre</a> <a href="projets/robot-mini-sumo.html#essais" class="preuve-lien">Robot mini-sumo</a></p>
+              </div>
+              <div class="acquis__images">
+                <a href="images/preuves/rafale-simulation-du-clignotement.png" class="preuve-image"><img src="images/preuves/rafale-simulation-du-clignotement.png" alt="Simulation du clignotement du Rafale sous Proteus&nbsp;: un signal bref toutes les 2,08&nbsp;s" width="1485" height="768" loading="lazy" /> <span class="preuve-image__legende">Clignotement simulé</span></a>
+                <a href="images/preuves/thermometre-simulation-des-seuils.png" class="preuve-image"><img src="images/preuves/thermometre-simulation-des-seuils.png" alt="Simulation des seuils du thermomètre sous Proteus&nbsp;: 0,36&nbsp;V pour 36&nbsp;°C et 0,39&nbsp;V pour 39&nbsp;°C" width="735" height="653" loading="lazy" /> <span class="preuve-image__legende">Seuils simulés</span></a>
+              </div>
+            </li>
+          </ul>
+        </article>
 
-            <h4 class="comp-but__sous-titre">Ce que je sais faire</h4>
-            <ul class="comp-but__liste">
-              <li>Simuler un circuit avant de le fabriquer, pour trouver les erreurs quand elles ne coûtent encore rien</li>
-              <li>Mesurer tensions et signaux à l'oscilloscope et au multimètre</li>
-              <li>Tester une carte, trouver ce qui ne va pas et le corriger</li>
-            </ul>
+        <!-- ================= C2 VÉRIFIER ================= -->
+        <article class="competence" id="verifier" aria-labelledby="titre-verifier">
+          <header class="competence__entete">
+            <span class="competence__code">C2</span>
+            <h2 class="competence__verbe" id="titre-verifier">Vérifier</h2>
+            <p class="competence__officiel">Vérifier la partie GEII d'un système</p>
+            <p class="competence__clair">S'assurer qu'une carte fait bien ce qu'on attend d'elle&nbsp;: la simuler sur ordinateur avant de la fabriquer, puis la mesurer et la corriger une fois réelle.</p>
+          </header>
 
-            <h4 class="comp-but__sous-titre">Preuves dans mes projets</h4>
-            <ul class="preuves">
-              <li><a href="projets/robot-mini-sumo.html" class="preuve__projet">Robot mini-sumo</a><span class="preuve__texte">cinq essais du prototype réussis avant fabrication&nbsp;: adversaire détecté à 25&nbsp;cm, lecture du bord du ring, signal de départ, moteurs, protection contre l'inversion de batterie</span></li>
-              <li><a href="projets/thermometre-bain-bebe.html" class="preuve__projet">Thermomètre de bain bébé</a><span class="preuve__texte">la simulation sous Proteus a révélé une porte logique inadaptée, remplacée avant fabrication&nbsp;; sur la carte réelle, luminosité des voyants et autonomie vérifiées au multimètre&nbsp;: 33&nbsp;h, pour 24&nbsp;h demandées</span></li>
-              <li><a href="projets/carte-lumiere-rafale.html" class="preuve__projet">Carte lumière — Rafale miniature</a><span class="preuve__texte">clignotement vérifié en simulation (2,08&nbsp;s et 0,104&nbsp;s, dans la tolérance de ±20&nbsp;%), puis confirmé à l'oscilloscope sur la carte réelle&nbsp;: 104&nbsp;ms</span></li>
-              <li><a href="projets/kart-helice.html" class="preuve__projet">Kart à hélice télécommandé</a><span class="preuve__texte">tests de la télécommande, puis vérification de la carte du kart à l'oscilloscope&nbsp;: sept cas conformes, dont l'arrêt du moteur si le signal est perdu</span></li>
-            </ul>
-          </article>
-          <article class="comp-but" id="implanter">
-            <header class="comp-but__entete">
-              <span class="comp-but__code">C3</span>
-              <h3 class="comp-but__verbe">Implanter</h3>
-              <p class="comp-but__officiel">Implanter un système matériel ou logiciel</p>
-            </header>
-            <p class="comp-but__clair">Passer du plan à l'objet réel&nbsp;: fabriquer la carte, souder les composants, puis programmer le microcontrôleur.</p>
+          <h3 class="niveau"><span class="niveau__annee">Niveau 1 · 1re année</span> Effectuer les tests et mesures nécessaires à une vérification d'un système</h3>
+          <ul class="acquis">
+            <li class="acquis__ligne">
+              <p class="acquis__officiel"><span class="acquis__code">AC12.01</span> Appliquer une procédure d'essais</p>
+              <div class="acquis__fait">
+                <p class="acquis__texte">En suivant une procédure écrite, j'ai mesuré à l'oscilloscope la vraie carte du Rafale&nbsp;: un flash de 104&nbsp;ms toutes les 2,09&nbsp;s, dans la tolérance demandée. Avec mon binôme, j'ai aussi vérifié la luminosité et l'autonomie du thermomètre, à partir de mesures au multimètre&nbsp;: 33&nbsp;h d'autonomie, pour 24&nbsp;h demandées.</p>
+                <p class="acquis__liens"><a href="projets/carte-lumiere-rafale.html#mon-role" class="preuve-lien">Rafale miniature</a> <a href="projets/thermometre-bain-bebe.html#essais" class="preuve-lien">Thermomètre</a></p>
+              </div>
+              <div class="acquis__images">
+                <a href="images/preuves/rafale-duree-du-flash.jpg" class="preuve-image"><img src="images/preuves/rafale-duree-du-flash.jpg" alt="Durée du flash du Rafale à l'oscilloscope&nbsp;: 104&nbsp;ms entre les deux curseurs" width="1200" height="675" loading="lazy" /> <span class="preuve-image__legende">Flash de 104&nbsp;ms</span></a>
+                <a href="images/preuves/thermometre-multimetre.jpg" class="preuve-image"><img src="images/preuves/thermometre-multimetre.jpg" alt="Une résistance de la carte du thermomètre mesurée au multimètre (5,014&nbsp;kΩ), pour calculer la luminosité du voyant bleu" width="1200" height="952" loading="lazy" /> <span class="preuve-image__legende">Mesure au multimètre</span></a>
+              </div>
+            </li>
+            <li class="acquis__ligne">
+              <p class="acquis__officiel"><span class="acquis__code">AC12.02</span> Identifier un dysfonctionnement</p>
+              <div class="acquis__fait">
+                <p class="acquis__texte">Sur le thermomètre, la simulation a montré que la porte logique prévue ne donnait pas le bon résultat&nbsp;: l'équipe l'a remplacée avant la fabrication. Sur la carte terminée, nos mesures au pied à coulisse ont révélé un autre défaut&nbsp;: 101&nbsp;mm de long, pour 100&nbsp;mm demandés.</p>
+                <p class="acquis__liens"><a href="projets/thermometre-bain-bebe.html#essais" class="preuve-lien">Thermomètre</a></p>
+              </div>
+              <div class="acquis__images">
+                <a href="images/preuves/thermometre-test-de-la-logique.jpg" class="preuve-image"><img src="images/preuves/thermometre-test-de-la-logique.jpg" alt="Test de la carte du thermomètre&nbsp;: le capteur est chauffé, le voyant rouge s'allume" width="1200" height="675" loading="lazy" /> <span class="preuve-image__legende">Test de la logique</span></a>
+                <a href="images/preuves/thermometre-mesure-au-pied-a-coulisse.jpg" class="preuve-image"><img src="images/preuves/thermometre-mesure-au-pied-a-coulisse.jpg" alt="La carte du thermomètre mesurée au pied à coulisse&nbsp;: 101&nbsp;mm, pour 100&nbsp;mm demandés" width="1200" height="675" loading="lazy" /> <span class="preuve-image__legende">Mesure de la longueur</span></a>
+              </div>
+            </li>
+            <li class="acquis__ligne">
+              <p class="acquis__officiel"><span class="acquis__code">AC12.03</span> Décrire un dysfonctionnement</p>
+              <div class="acquis__fait">
+                <p class="acquis__texte">Avec mon binôme, j'ai rédigé le compte rendu de ces mesures. Pour chaque cote&nbsp;: la valeur attendue, la tolérance, la valeur trouvée et le verdict. Puis la cause du défaut et la solution proposée.</p>
+                <p class="acquis__liens"><a href="projets/thermometre-bain-bebe.html#essais" class="preuve-lien">Thermomètre</a></p>
+              </div>
+              <div class="acquis__images">
+                <a href="images/preuves/thermometre-tableau-des-mesures.png" class="preuve-image"><img src="images/preuves/thermometre-tableau-des-mesures.png" alt="Extrait du dossier de vérification du thermomètre&nbsp;: chaque cote mesurée, conforme ou non" width="1200" height="701" loading="lazy" /> <span class="preuve-image__legende">Tableau des mesures</span></a>
+              </div>
+            </li>
+          </ul>
 
-            <h4 class="comp-but__sous-titre">Ce que je sais faire</h4>
-            <ul class="comp-but__liste">
-              <li>Préparer le dossier de fabrication&nbsp;: liste des composants, typons, plans de perçage et d'implantation</li>
-              <li>Souder des composants classiques et CMS (quelques millimètres, posés en surface), puis mettre la carte en service</li>
-              <li>Programmer un microcontrôleur en C et C++ (Arduino)</li>
-            </ul>
+          <h3 class="niveau"><span class="niveau__annee">Niveau 2 · 2e année (en cours)</span> Mettre en place un protocole de tests pour valider le fonctionnement d'un système</h3>
+          <ul class="acquis">
+            <li class="acquis__ligne">
+              <p class="acquis__officiel"><span class="acquis__code">AC22.01</span> Identifier les tests et mesures à mettre en place pour valider le fonctionnement d'un système</p>
+              <div class="acquis__fait">
+                <p class="acquis__texte">Avec un camarade, j'ai préparé puis mené les essais de la carte du kart à l'oscilloscope&nbsp;: sept cas (avancer, tourner, klaxonner, perdre le signal…), avec le résultat attendu pour chacun. Pour le robot, l'équipe a prévu comment vérifier chacune des 36&nbsp;exigences du cahier des charges.</p>
+                <p class="acquis__liens"><a href="projets/kart-helice.html#essais" class="preuve-lien">Kart à hélice</a> <a href="projets/robot-mini-sumo.html#essais" class="preuve-lien">Robot mini-sumo</a></p>
+              </div>
+              <div class="acquis__images">
+                <a href="images/preuves/robot-suivi-des-exigences.png" class="preuve-image"><img src="images/preuves/robot-suivi-des-exigences.png" alt="Extrait du dossier de conception du robot&nbsp;: pour chaque exigence, comment la vérifier et où en est le résultat" width="1200" height="1131" loading="lazy" /> <span class="preuve-image__legende">Suivi des exigences</span></a>
+              </div>
+            </li>
+            <li class="acquis__ligne">
+              <p class="acquis__officiel"><span class="acquis__code">AC22.02</span> Certifier le fonctionnement d'un nouvel équipement industriel</p>
+              <div class="acquis__fait">
+                <p class="acquis__texte">C'est la prochaine étape&nbsp;: contrôler le robot terminé. À la fin de la conception, 30 de ses 36&nbsp;exigences étaient déjà conformes. Les six autres, comme les dimensions, la masse ou la solidité, ne se vérifient que sur le robot fini.</p>
+                <p class="acquis__liens"><a href="projets/robot-mini-sumo.html#bilan" class="preuve-lien">Robot mini-sumo</a></p>
+              </div>
+              <div class="acquis__images">
+                <a href="images/preuves/robot-essais-sur-table.jpg" class="preuve-image"><img src="images/preuves/robot-essais-sur-table.jpg" alt="Le robot en essais sur table, avec sa carte fabriquée" width="1200" height="750" loading="lazy" /> <span class="preuve-image__legende">Le robot en essais</span></a>
+              </div>
+            </li>
+          </ul>
+        </article>
 
-            <h4 class="comp-but__sous-titre">Preuves dans mes projets</h4>
-            <ul class="preuves">
-              <li><a href="projets/robot-mini-sumo.html" class="preuve__projet">Robot mini-sumo</a><span class="preuve__texte">carte fabriquée à l'IUT et composants CMS soudés&nbsp;; code des capteurs, une partie du code de test des moteurs et, avec l'équipe, une bibliothèque de fonctions communes</span></li>
-              <li><a href="projets/carte-lumiere-rafale.html" class="preuve__projet">Carte lumière — Rafale miniature</a><span class="preuve__texte">dossier de fabrication rédigé seul, puis réalisation du circuit imprimé</span></li>
-              <li><a href="projets/kart-helice.html" class="preuve__projet">Kart à hélice télécommandé</a><span class="preuve__texte">dossier de fabrication de la télécommande avec un camarade, puis soudure de la carte</span></li>
-              <li><a href="projets/thermometre-bain-bebe.html" class="preuve__projet">Thermomètre de bain bébé</a><span class="preuve__texte">soudure de la carte</span></li>
-            </ul>
-          </article>
-        </div>
+        <!-- ================= C3 MAINTENIR ================= -->
+        <article class="competence" id="maintenir" aria-labelledby="titre-maintenir">
+          <header class="competence__entete">
+            <span class="competence__code">C3</span>
+            <h2 class="competence__verbe" id="titre-maintenir">Maintenir</h2>
+            <p class="competence__officiel">Assurer le maintien en condition opérationnelle d'un système</p>
+            <p class="competence__clair">Faire en sorte qu'un système continue de fonctionner&nbsp;: le contrôler, trouver la cause d'une panne, puis la réparer.</p>
+          </header>
+
+          <h3 class="niveau"><span class="niveau__annee">Niveau 1 · 2e année (en cours)</span> Intervenir sur un système pour effectuer une opération de maintenance</h3>
+          <ul class="acquis">
+            <li class="acquis__ligne">
+              <p class="acquis__officiel"><span class="acquis__code">AC23.01</span> Exécuter l'entretien et le contrôle d'un système en respectant une procédure</p>
+              <div class="acquis__fait">
+                <p class="acquis__texte">Avec un camarade, j'ai contrôlé la carte du kart point par point, en suivant une procédure écrite&nbsp;: dimensions, interrupteur, consommation et signaux. Par exemple, le courant mesuré donne 44&nbsp;minutes d'autonomie à mi&#8209;puissance, pour 15 demandées.</p>
+                <p class="acquis__liens"><a href="projets/kart-helice.html#essais" class="preuve-lien">Kart à hélice</a></p>
+              </div>
+              <div class="acquis__images">
+                <a href="images/preuves/kart-termine.jpg" class="preuve-image"><img src="images/preuves/kart-termine.jpg" alt="Le kart à hélice terminé" width="675" height="1200" loading="lazy" /> <span class="preuve-image__legende">Le kart terminé</span></a>
+              </div>
+            </li>
+            <li class="acquis__ligne">
+              <p class="acquis__officiel"><span class="acquis__code">AC23.02</span> Exécuter une opération de maintenance (corrective, préventive, améliorative)</p>
+              <div class="acquis__fait">
+                <p class="acquis__texte">Maintenance corrective&nbsp;: au chargement du programme du kart, la fonction qui crée les signaux de commande PWM (analogWrite) ne marchait pas. Nous l'avons remplacée par la bonne (pwmWrite), puis nous avons mesuré les signaux à l'oscilloscope&nbsp;: tous conformes, à ±5&nbsp;% près.</p>
+                <p class="acquis__liens"><a href="projets/kart-helice.html#essais" class="preuve-lien">Kart à hélice</a></p>
+              </div>
+            </li>
+            <li class="acquis__ligne">
+              <p class="acquis__officiel"><span class="acquis__code">AC23.03</span> Diagnostiquer un dysfonctionnement dans un système</p>
+              <div class="acquis__fait">
+                <p class="acquis__texte">Les trois capteurs laser du robot avaient la même adresse sur leur liaison I2C, comme trois maisons avec le même numéro&nbsp;: impossible de leur parler séparément. Nous les allumons donc un par un au démarrage, pour donner à chacun une adresse différente.</p>
+                <p class="acquis__liens"><a href="projets/robot-mini-sumo.html#essais" class="preuve-lien">Robot mini-sumo</a></p>
+              </div>
+              <div class="acquis__images">
+                <a href="images/preuves/robot-capteurs-laser.jpg" class="preuve-image"><img src="images/preuves/robot-capteurs-laser.jpg" alt="L'avant du robot&nbsp;: la pelle et les trois capteurs laser" width="1080" height="810" loading="lazy" /> <span class="preuve-image__legende">Les trois capteurs laser</span></a>
+              </div>
+            </li>
+            <li class="acquis__ligne">
+              <p class="acquis__officiel"><span class="acquis__code">AC23.04</span> Identifier la cause racine du dysfonctionnement</p>
+              <div class="acquis__fait">
+                <p class="acquis__texte">Des trous de fixation étaient mal placés sur la carte du kart, et trop larges sur celle du thermomètre. Nous sommes remontés à la cause&nbsp;: un perçage à la main dans le premier cas, un foret au diamètre non vérifié dans le second. Solution proposée&nbsp;: contrôler l'outil et percer à la machine.</p>
+                <p class="acquis__liens"><a href="projets/kart-helice.html#essais" class="preuve-lien">Kart à hélice</a> <a href="projets/thermometre-bain-bebe.html#essais" class="preuve-lien">Thermomètre</a></p>
+              </div>
+              <div class="acquis__images">
+                <a href="images/preuves/thermometre-carte-fabriquee.jpg" class="preuve-image"><img src="images/preuves/thermometre-carte-fabriquee.jpg" alt="La carte du thermomètre, avec ses trous de fixation dans les coins" width="691" height="452" loading="lazy" /> <span class="preuve-image__legende">Les trous de fixation</span></a>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- ================= C4 IMPLANTER ================= -->
+        <article class="competence" id="implanter" aria-labelledby="titre-implanter">
+          <header class="competence__entete">
+            <span class="competence__code">C4</span>
+            <h2 class="competence__verbe" id="titre-implanter">Implanter</h2>
+            <p class="competence__officiel">Implanter un système matériel ou logiciel</p>
+            <p class="competence__clair">Passer du plan à l'objet réel&nbsp;: fabriquer la carte, souder les composants, puis programmer le microcontrôleur.</p>
+          </header>
+
+          <h3 class="niveau"><span class="niveau__annee">Niveau 1 · 2e année (en cours)</span> Réaliser un système en mettant en place une démarche qualité en conformité avec le dossier de fabrication</h3>
+          <ul class="acquis">
+            <li class="acquis__ligne">
+              <p class="acquis__officiel"><span class="acquis__code">AC24.01ESE</span> Appliquer une procédure de fabrication pour implanter les composants matériels et/ou logiciels dans un système</p>
+              <div class="acquis__fait">
+                <p class="acquis__texte">À l'IUT, j'ai fabriqué la carte du robot à partir de notre dossier de fabrication, puis soudé ses composants CMS (quelques millimètres, posés en surface). J'ai aussi programmé en C++ la lecture de ses capteurs, et participé à la bibliothèque de code de l'équipe. En 1re année, j'avais déjà réalisé le circuit imprimé du Rafale et soudé la télécommande du kart.</p>
+                <p class="acquis__liens"><a href="projets/robot-mini-sumo.html#mon-role" class="preuve-lien">Robot mini-sumo</a> <a href="projets/carte-lumiere-rafale.html#mon-role" class="preuve-lien">Rafale miniature</a> <a href="projets/kart-helice.html#mon-role" class="preuve-lien">Kart à hélice</a></p>
+              </div>
+              <div class="acquis__images">
+                <a href="images/preuves/robot-carte-et-interrupteur.jpg" class="preuve-image"><img src="images/preuves/robot-carte-et-interrupteur.jpg" alt="L'arrière du robot&nbsp;: la carte soudée, ses capteurs et l'interrupteur" width="1080" height="810" loading="lazy" /> <span class="preuve-image__legende">La carte du robot</span></a>
+                <a href="images/preuves/rafale-fabrication-de-la-carte.jpg" class="preuve-image"><img src="images/preuves/rafale-fabrication-de-la-carte.jpg" alt="Fabrication du circuit imprimé du Rafale&nbsp;: les pistes apparaissent sur la carte" width="1144" height="1200" loading="lazy" /> <span class="preuve-image__legende">Le circuit du Rafale</span></a>
+              </div>
+            </li>
+            <li class="acquis__ligne">
+              <p class="acquis__officiel"><span class="acquis__code">AC24.02ESE</span> Évaluer la conformité du système</p>
+              <div class="acquis__fait">
+                <p class="acquis__texte">Une fois les cartes terminées, nous avons comparé le résultat au cahier des charges&nbsp;: 22&nbsp;exigences conformes sur 24 pour le kart, 6 sur 7 pour le thermomètre. Tous les écarts viennent des dimensions et des trous de fixation.</p>
+                <p class="acquis__liens"><a href="projets/kart-helice.html#essais" class="preuve-lien">Kart à hélice</a> <a href="projets/thermometre-bain-bebe.html#essais" class="preuve-lien">Thermomètre</a></p>
+              </div>
+              <div class="acquis__images">
+                <a href="images/preuves/thermometre-bilan-de-conformite.png" class="preuve-image"><img src="images/preuves/thermometre-bilan-de-conformite.png" alt="Extrait du dossier de vérification du thermomètre&nbsp;: 6&nbsp;exigences conformes sur 7" width="1200" height="829" loading="lazy" /> <span class="preuve-image__legende">Bilan du thermomètre</span></a>
+              </div>
+            </li>
+          </ul>
+        </article>
+
       </div>
     </section>
 
@@ -196,27 +341,27 @@
           <article class="outil-carte">
             <h3 class="outil-carte__nom">KiCad</h3>
             <p class="outil-carte__role">Logiciel de conception de cartes&nbsp;: dessiner le schéma, tracer les pistes de cuivre (le routage), puis sortir les typons et les plans de fabrication.</p>
-            <p class="outil-carte__usage">Robot mini-sumo<span class="outil-carte__comp">Concevoir · Implanter</span></p>
+            <p class="outil-carte__usage"><a href="projets/robot-mini-sumo.html">Robot mini-sumo</a><span class="outil-carte__comp">Concevoir · Implanter</span></p>
           </article>
           <article class="outil-carte">
             <h3 class="outil-carte__nom">Proteus</h3>
             <p class="outil-carte__role">Logiciel de conception et de simulation&nbsp;: schéma (ISIS), routage (ARES), et test du circuit sur ordinateur avant de le fabriquer.</p>
-            <p class="outil-carte__usage">Kart, thermomètre, Rafale<span class="outil-carte__comp">Concevoir · Vérifier · Implanter</span></p>
+            <p class="outil-carte__usage"><a href="projets/kart-helice.html">Kart</a>, <a href="projets/thermometre-bain-bebe.html">thermomètre</a>, <a href="projets/carte-lumiere-rafale.html">Rafale</a><span class="outil-carte__comp">Concevoir · Vérifier · Implanter</span></p>
           </article>
           <article class="outil-carte">
             <h3 class="outil-carte__nom">Arduino</h3>
             <p class="outil-carte__role">Programmer en C/C++ le microcontrôleur ATmega328P, et tester chaque fonction sur une carte d'essai avant de fabriquer la vraie.</p>
-            <p class="outil-carte__usage">Robot mini-sumo<span class="outil-carte__comp">Implanter</span></p>
+            <p class="outil-carte__usage"><a href="projets/robot-mini-sumo.html">Robot mini-sumo</a><span class="outil-carte__comp">Concevoir · Implanter</span></p>
           </article>
           <article class="outil-carte">
             <h3 class="outil-carte__nom">Oscilloscope</h3>
             <p class="outil-carte__role">Appareil de mesure qui affiche un signal électrique et son évolution dans le temps.</p>
-            <p class="outil-carte__usage">Tests des cartes<span class="outil-carte__comp">Vérifier</span></p>
+            <p class="outil-carte__usage"><a href="projets/kart-helice.html">Kart</a>, <a href="projets/carte-lumiere-rafale.html">Rafale</a><span class="outil-carte__comp">Vérifier · Maintenir</span></p>
           </article>
           <article class="outil-carte">
             <h3 class="outil-carte__nom">Multimètre</h3>
             <p class="outil-carte__role">Appareil de mesure des tensions, des courants et des résistances.</p>
-            <p class="outil-carte__usage">Tests des cartes<span class="outil-carte__comp">Vérifier</span></p>
+            <p class="outil-carte__usage"><a href="projets/thermometre-bain-bebe.html">Thermomètre</a><span class="outil-carte__comp">Vérifier</span></p>
           </article>
         </div>
       </div>
@@ -225,7 +370,7 @@
     <!-- ================= ET AUSSI ================= -->
     <section class="section section--teinte" aria-labelledby="titre-et-aussi">
       <div class="conteneur">
-        <h2 class="sur-titre" id="titre-et-aussi">Et aussi</h2>
+        <h2 class="titre-section" id="titre-et-aussi">Et aussi</h2>
         <div class="et-aussi">
           <div class="et-aussi__groupe">
             <h3 class="et-aussi__titre">Savoir-être</h3>

@@ -8,7 +8,7 @@ publié sur https://nectalion.github.io/portfolio/
 ```
 index.html                 Accueil (héros, projets, compétences, parcours, loisirs, contact)
 projets.html               Liste de tous les projets
-competences.html           Compétences du BUT GEII et preuves dans les projets
+competences.html           Les 4 compétences du BUT GEII (référentiel national) et leurs preuves
 404.html                   Page affichée pour une adresse qui n'existe pas ;
                            renvoie aussi les anciennes adresses vers les nouvelles
 
@@ -41,6 +41,7 @@ images/
       couverture.jpg       Image principale (accueil, page Projets, haut de la page)
       01-....mp4           Vidéo de la galerie (et 01-....jpg, son image de présentation)
       02-....jpg           Photos de la galerie
+  preuves/                 Images cliquables de la page Compétences
   loisirs/                 Photos de la section « En dehors des cours »
 
 documents/
@@ -84,6 +85,20 @@ la galerie affiche alors un message qui renvoie vers `apercu-local.cmd`.
 Cette section n'est pas automatique : déposer la photo dans `images/loisirs/`, puis copier
 un lien `<a class="mosaique__lien">` de `index.html` et y changer le nom du fichier (deux fois)
 et le texte `alt`. La légende en plein écran est `data-legende` ou, à défaut, le texte `alt`.
+
+## Ajouter une preuve à la page Compétences
+
+La page suit le référentiel national du BUT GEII, parcours ESE : quatre compétences, et une
+ligne par apprentissage critique (AC). Dans `competences.html`, chercher le code de l'AC
+(par exemple `AC23.02`). Dans sa ligne :
+
+- **Lien vers un projet** : copier un lien `<a class="preuve-lien">`. La fin de l'adresse
+  (`#mon-role`, `#fonctionnement`, `#essais`, `#bilan`) mène à la bonne partie de la page projet.
+- **Image** : la déposer dans `images/preuves/`, puis copier un lien `<a class="preuve-image">`
+  et y changer le nom du fichier (deux fois), sa taille (`width` et `height`), sa description
+  (`alt`, affichée sous l'image en plein écran) et sa légende courte. Deux images par ligne au
+  maximum. S'il n'y en a aucune dans la ligne, les mettre dans un bloc `<div class="acquis__images">`.
+- **Vie privée** : aucun nom de camarade ou d'enseignant sur les images tirées des dossiers.
 
 ## Mode clair et mode sombre
 

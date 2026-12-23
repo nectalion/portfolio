@@ -6,15 +6,15 @@
   <title>Thermomètre de bain bébé — MAURY Martin</title>
   <meta name="description" content="Une carte qui indique avec trois voyants si le bain d'un bébé est à la bonne température, sans aucun programme. Projet de BUT GEII de Martin MAURY." />
   <meta name="author" content="MAURY Martin" />
-  <script src="../js/theme.js?v=4"></script> <!-- mode clair ou sombre : à charger avant les styles -->
+  <script src="../js/theme.js?v=5"></script> <!-- mode clair ou sombre : à charger avant les styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" />
-  <link rel="stylesheet" href="../css/style.css?v=4" />
+  <link rel="stylesheet" href="../css/style.css?v=5" />
   <link rel="icon" href="../images/site/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#212738" />
-  <script src="../js/menu.js?v=4" defer></script>
-  <script src="../js/galerie.js?v=4" defer></script>
+  <script src="../js/menu.js?v=5" defer></script>
+  <script src="../js/galerie.js?v=5" defer></script>
 
   <!-- Aperçu du lien sur LinkedIn et les messageries (Open Graph) -->
   <meta property="og:type" content="website" />
@@ -105,7 +105,7 @@
             En 1re année de BUT GEII, nous l'avons conçue à quatre, en deux binômes.
           </p>
 
-          <h2 class="detail__h2">Mon rôle</h2>
+          <h2 class="detail__h2" id="mon-role">Mon rôle</h2>
           <p class="detail__texte">
             Avec mon binôme, j'ai pris en charge&nbsp;:
           </p>
@@ -116,10 +116,10 @@
             <li>le <strong>schéma complet</strong> de la carte.</li>
           </ul>
           <p class="detail__texte">
-            J'ai ensuite participé à la soudure, aux tests et à la mise au point avec tout le groupe. Avec mon binôme, j'ai vérifié la luminosité des voyants et l'autonomie de la carte, à partir de mesures au multimètre.
+            J'ai ensuite participé à la soudure, aux tests et à la mise au point avec tout le groupe.
           </p>
 
-          <h2 class="detail__h2">Comment fonctionne le thermomètre</h2>
+          <h2 class="detail__h2" id="fonctionnement">Comment fonctionne le thermomètre</h2>
           <p class="detail__texte">
             Pas de programme ni de microcontrôleur ici&nbsp;: tout repose sur des composants qui comparent des tensions. Le capteur transforme la température en tension (37&nbsp;°C donnent 0,37&nbsp;V), puis la carte compare cette tension à deux seuils pour allumer le bon voyant.
           </p>
@@ -160,6 +160,22 @@
             </div>
           </dl>
 
+          <h2 class="detail__h2" id="essais">Les essais</h2>
+          <p class="detail__texte">
+            La simulation a d'abord révélé une erreur&nbsp;: la porte logique prévue au départ (NON&#8209;ET) ne donnait pas le bon résultat. Nous l'avons remplacée par une porte NON&#8209;OU avant de fabriquer la carte. Une fois la carte soudée, les voyants changent de couleur à 35,9 et 38,9&nbsp;°C, pour 36 et 39&nbsp;°C demandés.
+          </p>
+          <p class="detail__texte">
+            Avec mon binôme, j'ai vérifié trois autres points, en suivant une procédure écrite&nbsp;:
+          </p>
+          <ul class="detail__liste">
+            <li>la <strong>luminosité</strong> des voyants, calculée à partir de mesures au multimètre&nbsp;: de 48,6 à 54,5&nbsp;mcd, pour 50&nbsp;mcd ±10&nbsp;% demandés&nbsp;;</li>
+            <li>l'<strong>autonomie</strong>&nbsp;: 33&nbsp;h, pour 24&nbsp;h demandées&nbsp;;</li>
+            <li>les <strong>dimensions</strong>, au pied à coulisse. Nous y avons trouvé un défaut&nbsp;: 101&nbsp;mm de long au lieu de 100, et des trous de fixation trop larges, car nous n'avions pas vérifié le diamètre du foret avant de percer.</li>
+          </ul>
+          <p class="detail__texte">
+            Au final, la carte respecte 6 des 7&nbsp;exigences du cahier des charges&nbsp;: seules les dimensions sont à corriger. Nous avons proposé de contrôler le foret et de percer à la machine.
+          </p>
+
           <section class="galerie-projet" data-galerie="thermometre-bain-bebe" aria-labelledby="titre-galerie" hidden>
             <div class="galerie-projet__entete">
               <h2 class="detail__h2" id="titre-galerie">Galerie photos</h2>
@@ -168,9 +184,9 @@
             <div class="galerie"></div>
           </section>
 
-          <h2 class="detail__h2">Ce que j'ai appris</h2>
+          <h2 class="detail__h2" id="bilan">Ce que j'ai appris</h2>
           <p class="detail__texte">
-            Ce projet m'a appris à construire une chaîne de mesure complète, du capteur jusqu'au voyant, avec des comparateurs et de la logique, sans aucun programme. Il m'a surtout montré l'intérêt de la simulation&nbsp;: elle a révélé que la porte logique prévue au départ (NON&#8209;ET) ne donnait pas le bon résultat. Nous l'avons remplacée par une porte NON&#8209;OU avant de fabriquer la carte, au lieu de découvrir l'erreur une fois tout soudé.
+            Ce projet m'a appris à construire une chaîne de mesure complète, du capteur jusqu'au voyant, avec des comparateurs et de la logique, sans aucun programme. Il m'a surtout montré l'intérêt de la simulation&nbsp;: mieux vaut découvrir une erreur à l'écran qu'une fois tout soudé.
           </p>
           </div>
 

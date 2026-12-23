@@ -5,9 +5,10 @@
       à l'écran et au clavier, glissement du doigt, Échap ou clic
       à côté de la photo pour fermer.
 
-   2. Accueil : ouvre les photos de « En dehors des cours ».
-      La légende est l'attribut data-legende du lien ou, à défaut,
-      le texte alternatif (alt) de la photo.
+   2. Images cliquables écrites dans une page : les photos de
+      « En dehors des cours » (accueil) et les preuves de la page
+      Compétences. La légende est le texte alternatif (alt) de
+      la photo ou, s'il existe, l'attribut data-legende du lien.
 
    3. Pages projet : affiche toutes les images et vidéos déposées
       dans images/projets/<nom-du-projet>/
@@ -172,11 +173,12 @@
   }
 
   /* ============================================================
-     2. ACCUEIL : PHOTOS DES LOISIRS
+     2. IMAGES CLIQUABLES D'UNE PAGE
      ============================================================ */
 
-  document.querySelectorAll('.mosaique').forEach(function (mosaique) {
-    var liens = Array.prototype.slice.call(mosaique.querySelectorAll('.mosaique__lien'));
+  // Les flèches défilent dans une même carte de loisirs, ou dans une même compétence
+  document.querySelectorAll('.mosaique, .competence').forEach(function (groupe) {
+    var liens = Array.prototype.slice.call(groupe.querySelectorAll('.mosaique__lien, .preuve-image'));
     var liste = liens.map(function (lien) {
       return {
         src: lien.getAttribute('href'),

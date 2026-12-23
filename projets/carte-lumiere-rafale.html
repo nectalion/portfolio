@@ -6,15 +6,15 @@
   <title>Carte lumière — Rafale miniature — MAURY Martin</title>
   <meta name="description" content="Les feux d'une maquette de Rafale : calcul, simulation, fabrication de la carte et mesure à l'oscilloscope. Projet de BUT GEII de Martin MAURY, en binôme." />
   <meta name="author" content="MAURY Martin" />
-  <script src="../js/theme.js?v=4"></script> <!-- mode clair ou sombre : à charger avant les styles -->
+  <script src="../js/theme.js?v=5"></script> <!-- mode clair ou sombre : à charger avant les styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" />
-  <link rel="stylesheet" href="../css/style.css?v=4" />
+  <link rel="stylesheet" href="../css/style.css?v=5" />
   <link rel="icon" href="../images/site/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#212738" />
-  <script src="../js/menu.js?v=4" defer></script>
-  <script src="../js/galerie.js?v=4" defer></script>
+  <script src="../js/menu.js?v=5" defer></script>
+  <script src="../js/galerie.js?v=5" defer></script>
 
   <!-- Aperçu du lien sur LinkedIn et les messageries (Open Graph) -->
   <meta property="og:type" content="website" />
@@ -102,7 +102,7 @@
             C'est mon tout premier projet de BUT GEII, au premier semestre. Le cahier des charges demandait un système son et lumière pour une maquette de Rafale&nbsp;: deux petites cartes superposées, l'une qui produit le son, l'autre qui gère les feux de l'avion. Avec mon binôme, nous avons réalisé la carte lumière.
           </p>
 
-          <h2 class="detail__h2">Mon rôle</h2>
+          <h2 class="detail__h2" id="mon-role">Mon rôle</h2>
           <p class="detail__texte">
             Au sein du binôme, j'ai pris en charge&nbsp;:
           </p>
@@ -111,10 +111,10 @@
             <li>la <strong>vérification en simulation</strong> sous Proteus, avant toute fabrication&nbsp;: 2,08&nbsp;s et 0,104&nbsp;s mesurés, dans la tolérance de ±20&nbsp;% demandée&nbsp;;</li>
             <li>le <strong>dossier de fabrication</strong> de la carte, rédigé seul&nbsp;: liste des composants, typons (les dessins des pistes, à reproduire sur le cuivre), plan de perçage et plan d'implantation&nbsp;;</li>
             <li>la <strong>réalisation du circuit imprimé</strong>&nbsp;;</li>
-            <li>la <strong>mesure à l'oscilloscope</strong> sur la carte fabriquée&nbsp;: un flash de 104&nbsp;ms, exactement la valeur trouvée en simulation.</li>
+            <li>la <strong>mesure à l'oscilloscope</strong> sur la carte fabriquée, en suivant une procédure écrite&nbsp;: un flash de 104&nbsp;ms toutes les 2,09&nbsp;s, presque exactement les valeurs trouvées en simulation.</li>
           </ul>
 
-          <h2 class="detail__h2">Comment fonctionne la carte</h2>
+          <h2 class="detail__h2" id="fonctionnement">Comment fonctionne la carte</h2>
           <p class="detail__texte">
             Sur un vrai avion, des feux fixes rouge et vert indiquent de quel côté se trouve chaque aile, et un feu qui flashe rend l'appareil visible de loin. Notre carte reproduit ces trois feux sur la maquette.
           </p>
@@ -146,8 +146,8 @@
               <dd class="chiffre__label">Durée du flash (104&nbsp;ms mesurés sur la carte)</dd>
             </div>
             <div class="chiffre">
-              <dt class="chiffre__valeur">2,08&nbsp;s</dt>
-              <dd class="chiffre__label">Période en simulation (+9&nbsp;%, tolérance ±20&nbsp;%)</dd>
+              <dt class="chiffre__valeur">2,09&nbsp;s</dt>
+              <dd class="chiffre__label">Période mesurée sur la carte (+10&nbsp;%, tolérance ±20&nbsp;%)</dd>
             </div>
             <div class="chiffre">
               <dt class="chiffre__valeur">70&nbsp;×&nbsp;40&nbsp;mm</dt>
@@ -163,7 +163,7 @@
             <div class="galerie"></div>
           </section>
 
-          <h2 class="detail__h2">Ce que j'ai appris</h2>
+          <h2 class="detail__h2" id="bilan">Ce que j'ai appris</h2>
           <p class="detail__texte">
             Ce premier projet m'a appris la démarche complète d'un électronicien&nbsp;: lire un cahier des charges, calculer des composants à partir de leur documentation technique (datasheet), vérifier mes calculs en simulation, puis fabriquer réellement le circuit imprimé.
           </p>

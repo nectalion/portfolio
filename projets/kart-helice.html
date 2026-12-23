@@ -6,15 +6,15 @@
   <title>Kart à hélice télécommandé — MAURY Martin</title>
   <meta name="description" content="Un petit kart poussé par une hélice et piloté par une télécommande infrarouge. Martin MAURY, étudiant en BUT GEII, a conçu et testé la télécommande avec son équipe." />
   <meta name="author" content="MAURY Martin" />
-  <script src="../js/theme.js?v=4"></script> <!-- mode clair ou sombre : à charger avant les styles -->
+  <script src="../js/theme.js?v=5"></script> <!-- mode clair ou sombre : à charger avant les styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" />
-  <link rel="stylesheet" href="../css/style.css?v=4" />
+  <link rel="stylesheet" href="../css/style.css?v=5" />
   <link rel="icon" href="../images/site/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#212738" />
-  <script src="../js/menu.js?v=4" defer></script>
-  <script src="../js/galerie.js?v=4" defer></script>
+  <script src="../js/menu.js?v=5" defer></script>
+  <script src="../js/galerie.js?v=5" defer></script>
 
   <!-- Aperçu du lien sur LinkedIn et les messageries (Open Graph) -->
   <meta property="og:type" content="website" />
@@ -105,7 +105,7 @@
             En 1re année de BUT GEII, nous étions six, répartis en deux équipes de trois. J'étais dans l'équipe chargée de la télécommande.
           </p>
 
-          <h2 class="detail__h2">Mon rôle</h2>
+          <h2 class="detail__h2" id="mon-role">Mon rôle</h2>
           <p class="detail__texte">
             Dans l'équipe de la télécommande, j'ai pris en charge&nbsp;:
           </p>
@@ -117,7 +117,7 @@
             <li>la <strong>soudure</strong> et les <strong>tests</strong> de la carte.</li>
           </ul>
 
-          <h2 class="detail__h2">Comment fonctionne la télécommande</h2>
+          <h2 class="detail__h2" id="fonctionnement">Comment fonctionne la télécommande</h2>
           <p class="detail__texte">
             Elle fonctionne comme celle d'une télévision&nbsp;: elle envoie des éclairs de lumière infrarouge, invisibles à l'œil, qui codent un message. Ici, ce message transporte la vitesse, la direction et le klaxon.
           </p>
@@ -140,12 +140,22 @@
             </div>
           </div>
 
-          <h2 class="detail__h2">Les essais</h2>
+          <h2 class="detail__h2" id="essais">Les essais</h2>
           <p class="detail__texte">
             Le kart roule et obéit à la télécommande jusqu'à 13&nbsp;m, alors que le cahier des charges demandait 10&nbsp;m.
           </p>
           <p class="detail__texte">
-            Pour les vérifications, chaque équipe a contrôlé la carte de l'autre. Avec un camarade, j'ai donc testé celle du kart à l'oscilloscope, sur sept cas&nbsp;: avancer, tourner, klaxonner, perdre le signal… Les signaux (PWM) qui commandent le moteur et la direction respectent la tolérance de ±5&nbsp;%. Et si la télécommande s'éteint ou si le message vient d'une autre équipe, le moteur s'arrête, par sécurité.
+            Pour les vérifications, chaque équipe a contrôlé la carte de l'autre. Avec un camarade, j'ai donc testé celle du kart à l'oscilloscope, sur sept cas&nbsp;: avancer, tourner, klaxonner, perdre le signal… Les signaux (PWM) qui commandent le moteur et la direction respectent la tolérance de ±5&nbsp;%&nbsp;: par exemple, 1,99&nbsp;ms mesurées pour 2&nbsp;ms attendues à pleine puissance. Et si la télécommande s'éteint ou si le message vient d'une autre équipe, le moteur s'arrête, par sécurité.
+          </p>
+          <p class="detail__texte">
+            Ces vérifications ont révélé deux problèmes&nbsp;:
+          </p>
+          <ul class="detail__liste">
+            <li>une <strong>panne</strong>&nbsp;: au chargement du programme, la fonction qui crée les signaux de commande (analogWrite) ne marchait pas. Ce n'était pas la bonne&nbsp;: nous l'avons remplacée par pwmWrite, puis nous avons mesuré les signaux&nbsp;;</li>
+            <li>un <strong>défaut de fabrication</strong>&nbsp;: deux des quatre trous de fixation étaient mal placés, car ils avaient été percés à la main. Nous avons conseillé de percer à la machine.</li>
+          </ul>
+          <p class="detail__texte">
+            Au final, le prototype respecte 22 des 24&nbsp;exigences du cahier des charges. Les deux qui manquent concernent les dimensions des deux cartes, à cause de leurs trous de fixation.
           </p>
           <dl class="chiffres">
             <div class="chiffre">
@@ -174,7 +184,7 @@
             <div class="galerie"></div>
           </section>
 
-          <h2 class="detail__h2">Ce que j'ai appris</h2>
+          <h2 class="detail__h2" id="bilan">Ce que j'ai appris</h2>
           <p class="detail__texte">
             Ce projet m'a appris à concevoir une carte autour d'un microcontrôleur, avec tout ce qu'il lui faut pour démarrer et être programmé. J'ai aussi découvert comment transmettre des données sans fil par infrarouge, et comment une chaîne complète relie un geste de l'utilisateur au signal reçu par le kart.
           </p>

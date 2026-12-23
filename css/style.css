@@ -22,7 +22,7 @@
    13. Visionneuse photo plein écran (js/galerie.js)
    14. Projets — Grille de cartes
    15. Détail projet (2 colonnes + fiche)
-   16. Compétences (domaines + pastilles de niveau)
+   16. Compétences (référentiel du BUT GEII et preuves, outils)
    17. Pied de page
    18. Animations
    19. Responsive tablette (max-width: 900px)
@@ -303,6 +303,17 @@ ul, ol { list-style: none; }
 }
 
 .lien-fleche:hover { gap: 0.7rem; }
+
+/* Lien au milieu d'une phrase */
+.lien-texte {
+  font-weight: 600;
+  color: var(--accent-texte);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.lien-texte:hover { text-decoration-thickness: 2px; }
 
 /* --- Badges --- */
 
@@ -824,10 +835,10 @@ ul, ol { list-style: none; }
 }
 
 
-/* Aperçu des compétences : 3 cartes, chacune mène à sa partie de la page Compétences */
+/* Aperçu des compétences : 4 cartes, chacune mène à sa partie de la page Compétences */
 .apercu-comps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.25rem;
 }
 
@@ -1758,11 +1769,215 @@ ul, ol { list-style: none; }
 
 
 /* ============================================================
-   16. COMPÉTENCES (points forts + compétences du BUT + « et aussi »)
+   16. COMPÉTENCES (référentiel du BUT GEII et preuves, outils, « et aussi »)
    ============================================================ */
 
-/* Section avec moins d'espace vertical (juste sous l'en-tête de page) */
-.section--serree { padding: var(--esp-md) 0 var(--esp-lg); }
+/* En-tête : présentation du référentiel + accès direct aux quatre compétences */
+.en-tete-page--sommaire { padding-bottom: var(--esp-md); }
+
+.en-tete-page--sommaire .en-tete-page__sous-titre { max-width: 720px; }
+.sommaire {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  max-width: 820px;
+  margin: var(--esp-md) auto 0;
+}
+
+.sommaire__lien {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  color: var(--texte);
+  background-color: var(--carte);
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon-lg);
+  transition: border-color var(--t-vite), box-shadow var(--t-vite);
+}
+
+.sommaire__lien:hover {
+  border-color: var(--accent);
+  box-shadow: var(--ombre-xs);
+}
+
+/* --- Une carte par compétence du référentiel --- */
+.competence {
+  background-color: var(--carte);
+  border: 1px solid var(--bordure);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--rayon-lg);
+  box-shadow: var(--ombre-xs);
+  padding: 2rem;
+}
+
+.competence + .competence { margin-top: 2rem; }
+
+.competence__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+}
+
+.competence__code {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  color: var(--blanc);
+  background-color: var(--accent-fonce);
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+}
+
+.competence__verbe {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  color: var(--texte);
+}
+
+/* Intitulé officiel de la compétence */
+.competence__officiel {
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--texte-70);
+}
+
+/* La même chose, en français courant */
+.competence__clair {
+  flex-basis: 100%;
+  max-width: 760px;
+  margin-top: 0.4rem;
+  line-height: 1.65;
+  color: var(--texte);
+}
+
+/* Niveau du référentiel : année + intitulé officiel */
+.niveau {
+  margin-top: 1.75rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--texte-75);
+  background-color: var(--voile);
+  border-radius: var(--rayon);
+}
+
+.niveau__annee {
+  margin-right: 0.5rem;
+  font-weight: 700;
+  color: var(--texte);
+}
+
+/* Une ligne par apprentissage critique : intitulé officiel | ce que j'ai fait | images */
+.acquis__ligne {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr) 18.5rem;
+  gap: 1.75rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+/* Pas d'image dans la ligne : le texte prend la place */
+.acquis__fait:last-child { grid-column: 2 / -1; }
+
+.acquis:last-child .acquis__ligne:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.acquis__officiel {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--texte);
+}
+
+.acquis__code {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--accent-texte);
+}
+
+.acquis__texte {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--texte-75);
+}
+
+/* Preuves : liens vers le bon endroit d'une page projet */
+.acquis__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.preuve-lien {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--accent-texte);
+  background-color: var(--accent-pale);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  transition: background-color var(--t-vite), color var(--t-vite);
+}
+
+.preuve-lien::after { content: ' →'; }
+
+.preuve-lien:hover {
+  color: var(--blanc);
+  background-color: var(--accent-fonce);
+}
+
+/* Preuves : images, agrandies par js/galerie.js. Seule dans sa ligne, une image prend toute la largeur. */
+.acquis__images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.preuve-image { cursor: zoom-in; }
+
+.preuve-image:only-child { grid-column: 1 / -1; }
+
+.preuve-image img {
+  width: 100%;
+  height: 6.25rem;
+  object-fit: cover;
+  background-color: var(--blanc);
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  transition: border-color var(--t-vite), box-shadow var(--t-vite);
+}
+
+.preuve-image:only-child img { height: 10rem; }
+
+.preuve-image img[src$=".png"] { object-position: top; }   /* extrait d'un dossier : on montre le début */
+
+.preuve-image:hover img {
+  border-color: var(--accent);
+  box-shadow: var(--ombre-sm);
+}
+
+.preuve-image__legende {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--texte-70);
+}
 
 /* Petite note à droite d'un titre de section */
 .section__note {
@@ -1771,134 +1986,7 @@ ul, ol { list-style: none; }
   color: var(--texte-70);
 }
 
-/* --- Points forts --- */
-.points-forts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-}
-
-.point-fort {
-  display: flex;
-  flex-direction: column;
-  background-color: var(--sombre);
-  color: var(--blanc);
-  border-radius: var(--rayon-lg);
-  padding: 1.5rem;
-  box-shadow: var(--ombre-sm);
-}
-
-.point-fort__num {
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: var(--accent);
-}
-
-.point-fort__titre {
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin: 0.35rem 0 0.5rem;
-}
-
-.point-fort__texte {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--blanc-70);
-}
-
-
-
-
-
-/* --- Compétences du BUT (3 colonnes) --- */
-.comps-but {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  align-items: stretch;
-}
-
-.comp-but {
-  display: flex;
-  flex-direction: column;
-  background-color: var(--carte);
-  border: 1px solid var(--bordure);
-  border-radius: var(--rayon-lg);
-  box-shadow: var(--ombre-xs);
-  padding: 1.5rem;
-}
-
-.comp-but__entete {
-  padding-bottom: 0.9rem;
-  margin-bottom: 0.9rem;
-  border-bottom: 1px solid var(--bordure);
-}
-
-.comp-but__code {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--blanc);
-  background-color: var(--accent-fonce);
-  padding: 0.15rem 0.55rem;
-  border-radius: 6px;
-}
-
-.comp-but__verbe {
-  font-size: 1.6rem;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  line-height: 1.2;
-  color: var(--texte);
-  margin-top: 0.5rem;
-}
-
-.comp-but__officiel {
-  font-size: 0.8rem;
-  font-style: italic;
-  color: var(--texte-70);
-}
-
-.comp-but__clair {
-  font-size: 0.92rem;
-  line-height: 1.6;
-  font-weight: 500;
-  color: var(--texte);
-}
-
-.comp-but__sous-titre {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-texte);
-  margin: 1.1rem 0 0.45rem;
-}
-
-/* Liste « Ce que je sais faire » avec puces corail */
-.comp-but__liste li {
-  position: relative;
-  padding-left: 1rem;
-  font-size: 0.86rem;
-  line-height: 1.5;
-  color: var(--texte-75);
-  margin-bottom: 0.35rem;
-}
-
-.comp-but__liste li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--accent);
-}
-
-/* Section « Mes outils » : une carte par outil, avec à quoi il m'a servi */
+/* --- Mes outils : une carte par outil, avec à quoi il m'a servi --- */
 .outils-grille {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -1936,42 +2024,17 @@ ul, ol { list-style: none; }
   color: var(--accent-texte);
 }
 
+.outil-carte__usage a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.outil-carte__usage a:hover { text-decoration-thickness: 2px; }
+
 .outil-carte__comp {
   display: block;
   font-weight: 500;
-  color: var(--texte-70);
-}
-
-/* Preuves : lien vers le projet + ce que j'y ai fait */
-.preuves {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.preuves li {
-  display: flex;
-  flex-direction: column;
-  padding: 0.55rem 0.75rem;
-  background-color: var(--voile);
-  border-left: 3px solid var(--accent);
-  border-radius: 6px;
-}
-
-.preuve__projet {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--texte);
-  transition: color var(--t-vite);
-}
-
-.preuve__projet:hover { color: var(--accent-texte); }
-
-.preuve__projet::after { content: ' →'; color: var(--accent-texte); }
-
-.preuve__texte {
-  font-size: 0.8rem;
-  line-height: 1.45;
   color: var(--texte-70);
 }
 
@@ -2192,9 +2255,14 @@ ul, ol { list-style: none; }
 
   .fiche__item:last-child { grid-column: 1 / -1; }   /* Résultat : toute la largeur */
 
-  /* Compétences : une colonne */
-  .points-forts,
-  .comps-but { grid-template-columns: 1fr; }
+  /* Compétences : cartes de l'accueil deux par deux ; preuves les unes sous les autres */
+  .apercu-comps { grid-template-columns: repeat(2, 1fr); }
+
+  .acquis__ligne { grid-template-columns: 1fr; gap: 0.9rem; }
+
+  .acquis__fait:last-child { grid-column: auto; }
+
+  .acquis__images { max-width: 24rem; }
 }
 
 
@@ -2429,6 +2497,9 @@ ul, ol { list-style: none; }
   /* ---- Compétences ---- */
   .et-aussi { grid-template-columns: 1fr; }
 
-  .point-fort,
-  .comp-but { padding: 1.25rem; }
+  .sommaire { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+
+  .sommaire__lien { gap: 0.45rem; padding: 0.7rem 0.5rem; }
+
+  .competence { padding: 1.25rem; }
 }

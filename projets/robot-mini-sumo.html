@@ -6,15 +6,15 @@
   <title>Robot mini-sumo — MAURY Martin</title>
   <meta name="description" content="Un petit robot autonome qui trouve son adversaire et le pousse hors du ring. Martin MAURY, étudiant en BUT GEII, en est le chef de projet et a routé et fabriqué la carte." />
   <meta name="author" content="MAURY Martin" />
-  <script src="../js/theme.js?v=4"></script> <!-- mode clair ou sombre : à charger avant les styles -->
+  <script src="../js/theme.js?v=5"></script> <!-- mode clair ou sombre : à charger avant les styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" />
-  <link rel="stylesheet" href="../css/style.css?v=4" />
+  <link rel="stylesheet" href="../css/style.css?v=5" />
   <link rel="icon" href="../images/site/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#212738" />
-  <script src="../js/menu.js?v=4" defer></script>
-  <script src="../js/galerie.js?v=4" defer></script>
+  <script src="../js/menu.js?v=5" defer></script>
+  <script src="../js/galerie.js?v=5" defer></script>
 
   <!-- Aperçu du lien sur LinkedIn et les messageries (Open Graph) -->
   <meta property="og:type" content="website" />
@@ -105,13 +105,13 @@
             En 2e année de BUT GEII, je conçois ce robot avec une équipe de cinq, dont je suis le chef de projet. Le cahier des charges des enseignants fixe les règles&nbsp;: moins de 10&nbsp;×&nbsp;10&nbsp;cm, moins de 500&nbsp;g, moins de 120&nbsp;€ de composants et 84&nbsp;heures de travail.
           </p>
 
-          <h2 class="detail__h2">Mon rôle</h2>
+          <h2 class="detail__h2" id="mon-role">Mon rôle</h2>
           <p class="detail__texte">
             En tant que chef de projet, j'organise le travail de l'équipe et je valide les dossiers techniques remis aux enseignants, nos «&nbsp;clients&nbsp;». Côté technique, j'ai pris en charge&nbsp;:
           </p>
           <ul class="detail__liste">
             <li>le <strong>schéma électrique</strong>, avec un camarade&nbsp;: le plan qui indique comment tous les composants sont reliés entre eux&nbsp;;</li>
-            <li>le <strong>cœur de la carte</strong>&nbsp;: j'ai fait le bilan de toutes les connexions du microcontrôleur, le «&nbsp;cerveau&nbsp;» du robot (un ATmega328P), pour vérifier que nos choix étaient réalisables. 22 de ses 23 broches sont utilisées&nbsp;;</li>
+            <li>le <strong>cœur de la carte</strong>&nbsp;: j'ai fait le bilan de toutes les connexions du microcontrôleur, le «&nbsp;cerveau&nbsp;» du robot (un ATmega328P, choisi en équipe parmi quatre modèles), pour vérifier que nos choix étaient réalisables. 22 de ses 23 broches sont utilisées&nbsp;;</li>
             <li>le <strong>routage</strong>, seul&nbsp;: le dessin sous KiCad des pistes de cuivre qui relient les composants, sur les deux faces de la carte&nbsp;;</li>
             <li>la <strong>fabrication de la carte</strong> à l'IUT, puis la <strong>soudure des composants CMS</strong>, des composants de quelques millimètres soudés directement à la surface de la carte&nbsp;;</li>
             <li>le <strong>code des capteurs</strong>, pour mesurer la distance de l'adversaire et repérer la ligne blanche, et une partie du <strong>code de test des moteurs</strong>&nbsp;;</li>
@@ -121,7 +121,7 @@
             J'ai aussi co-rédigé les dossiers de conception et de fabrication du robot.
           </p>
 
-          <h2 class="detail__h2">Comment fonctionne le robot</h2>
+          <h2 class="detail__h2" id="fonctionnement">Comment fonctionne le robot</h2>
           <p class="detail__texte">
             On peut décrire le robot comme un petit organisme&nbsp;: des sens, un cerveau, des muscles et une source d'énergie.
           </p>
@@ -170,7 +170,7 @@
             </div>
           </dl>
 
-          <h2 class="detail__h2">Tester avant de fabriquer</h2>
+          <h2 class="detail__h2" id="essais">Tester avant de fabriquer</h2>
           <p class="detail__texte">
             Avant de fabriquer la carte, nous avons testé chaque fonction séparément sur une carte Arduino, qui utilise le même microcontrôleur. Les cinq essais sont réussis&nbsp;:
           </p>
@@ -184,6 +184,9 @@
           <p class="detail__texte">
             Le principal obstacle&nbsp;: les trois capteurs de distance avaient la même adresse sur leur bus de communication (I2C), comme trois maisons avec le même numéro. Nous les allumons donc un par un au démarrage pour donner à chacun une adresse différente.
           </p>
+          <p class="detail__texte">
+            Nous avons aussi prévu comment vérifier chacune des 36&nbsp;exigences du cahier des charges. À la fin de la conception, 30 étaient déjà conformes. Les six autres, comme la masse ou la solidité, se vérifient sur le robot terminé.
+          </p>
 
           <section class="galerie-projet" data-galerie="robot-mini-sumo" aria-labelledby="titre-galerie" hidden>
             <div class="galerie-projet__entete">
@@ -193,7 +196,7 @@
             <div class="galerie"></div>
           </section>
 
-          <h2 class="detail__h2">Ce que j'apprends</h2>
+          <h2 class="detail__h2" id="bilan">Ce que j'apprends</h2>
           <p class="detail__texte">
             Ce projet m'apprend à mener une équipe et à justifier chaque choix technique dans des dossiers validés par nos enseignants, qui jouent le rôle du client. Côté technique, il me fait progresser sur le routage d'une carte double face, la soudure CMS, la communication avec plusieurs capteurs sur un même bus et le test de chaque fonction avant fabrication.
           </p>
